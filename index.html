@@ -213,13 +213,6 @@ select#accountSelect { margin-bottom:0; }
 .tpl-chip:hover { border-color:var(--teal); color:var(--teal); }
 .tpl-chip .tpl-x { color:var(--muted); font-size:14px; line-height:1; margin-left:2px; }
 .tpl-chip .tpl-x:hover { color:var(--red); }
-.mkt-pick { white-space:nowrap; }
-.mkt-btn { width:100%; text-align:left; background:#fff; border:1.5px solid var(--border); border-radius:6px; padding:6px 8px; font-size:12px; font-family:inherit; color:var(--muted); cursor:pointer; }
-.mkt-btn:hover { border-color:var(--teal); color:var(--teal); }
-.mkt-btn--on { border-color:var(--teal); color:var(--teal); font-weight:600; }
-.mkt-menu { position:absolute; z-index:1000; background:#fff; border:1.5px solid var(--border); border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.12); padding:8px 10px; min-width:180px; max-width:260px; }
-.mkt-note { font-size:11px; color:var(--muted); margin-bottom:6px; }
-.mkt-opt { display:flex; align-items:center; gap:7px; font-size:13px; padding:3px 0; cursor:pointer; }
 .btn-save-tpl { background:none; border:1.5px solid var(--teal); color:var(--teal); border-radius:8px; padding:5px 14px; font-size:12px; font-weight:600; cursor:pointer; transition:all .15s; }
 .btn-save-tpl:hover { background:var(--teal); color:#fff; }
 
@@ -275,10 +268,6 @@ select#accountSelect { margin-bottom:0; }
 .val-table tr.row-err { background: #fff8f7; }
 .val-table tr.row-ok { background: #fff; }
 .val-badge-ok { display: inline-block; background: #e6f4eb; color: var(--teal); border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: 700; }
-.dup-flag { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; margin-left:5px; border-radius:50%; background:#f5a623; color:#fff; font-size:11px; font-weight:800; cursor:help; vertical-align:middle; }
-.prev-tbl tr.row-dup td { background:#fff8e6; }
-.dup-banner { background:#fff8e6; border:1px solid #f5d98b; border-radius:6px; padding:8px 12px; margin-bottom:10px; font-size:12px; color:#7a5a00; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.dup-banner button { background:#f5a623; color:#fff; border:none; border-radius:6px; padding:4px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
 .val-badge-err { display: inline-block; background: #fdecea; color: var(--red); border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: 700; }
 .val-issues { display: flex; flex-direction: column; gap: 3px; }
 .val-issue { font-size: 11px; color: var(--red); }
@@ -400,9 +389,46 @@ select#accountSelect { margin-bottom:0; }
   .stepper-label { display: none; }
   .stepper-line { width: 16px; }
 }
+/* Login */
+.login-overlay { position: fixed; inset: 0; background: #100906; display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px; }
+.login-card { background: #fff; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.35); padding: 40px 36px; width: 100%; max-width: 380px; text-align: center; }
+.login-logo { width: 64px; height: 64px; background: var(--teal); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+.login-logo span { color: #fff; font-weight: 800; font-size: 22px; letter-spacing: -1px; }
+.login-card h2 { font-size: 21px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.login-card .login-sub { font-size: 14px; color: var(--muted); margin-bottom: 26px; }
+.login-fld { text-align: left; margin-bottom: 16px; }
+.login-fld label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+.login-fld input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .15s; }
+.login-fld input:focus { border-color: var(--teal); }
+.login-btn { width: 100%; padding: 13px; background: var(--teal); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; transition: background .15s; }
+.login-btn:hover { background: var(--teal2); }
+.login-error { color: var(--red); font-size: 13px; font-weight: 600; margin-top: 12px; display: none; }
+#appContent { display: none; }
 </style>
 </head>
 <body>
+
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-logo"><span>T·T</span></div>
+    <h2>Performance Team UTM Generator</h2>
+    <p class="login-sub">Please log in to continue</p>
+    <form id="loginForm" autocomplete="off">
+      <div class="login-fld">
+        <label>Username</label>
+        <input type="text" id="loginUser" autocomplete="username" required>
+      </div>
+      <div class="login-fld">
+        <label>Password</label>
+        <input type="password" id="loginPass" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="login-btn">Log in</button>
+      <p class="login-error" id="loginError">Incorrect username or password.</p>
+    </form>
+  </div>
+</div>
+
+<div id="appContent">
 
 <div class="hdr">
   <button class="hdr-back" id="hdrBack" onclick="setMode(null)">← Back</button>
@@ -442,9 +468,6 @@ select#accountSelect { margin-bottom:0; }
   <div class="history-section" id="historySection" style="display:none">
     <h3>Recent campaigns</h3>
     <div class="history-list" id="historyList"></div>
-  </div>
-  <div style="text-align:center;margin-top:36px">
-    <a href="#" onclick="clearSavedData(); return false;" style="font-size:12px;color:var(--muted);text-decoration:underline" title="Templates and recent campaigns are saved only in this browser. This clears them.">Clear saved templates and recent campaigns on this device</a>
   </div>
 </div>
 
@@ -757,7 +780,7 @@ select#accountSelect { margin-bottom:0; }
     <!-- Paid Partner Sources -->
     <div class="fld">
       <label>Paid Partner Sources <span class="note">optional — add if running paid for multiple partner accounts</span></label>
-      <p style="font-size:12px;color:var(--muted);margin:5px 0 12px">Add a partner or account here if these links run under a partner's own accounts. When you add partner sources, they are used <strong>instead of</strong> the platforms ticked in each Channel group below, and each row sets its own <code>utm_medium</code> and <code>utm_source</code> (e.g. <code>lions_meta</code>). Leave this empty to use the platforms ticked in each Channel group.</p>
+      <p style="font-size:12px;color:var(--muted);margin:5px 0 12px">When added, these <strong>replace</strong> the Platform pills above and set the utm_source to <code>{partner}_{platform}</code> e.g. <code>lions_meta</code>. Leave empty to use the Platform pills.</p>
       <div id="paidPgContainer"></div>
       <button class="btn-add" onclick="addPaidPG()">+ Add paid partner</button>
     </div>
@@ -1073,7 +1096,6 @@ select#accountSelect { margin-bottom:0; }
         <thead><tr>
           <th style="width:160px">Medium (utm_medium)</th>
           <th>Source (utm_source)</th>
-          <th style="width:150px">Markets</th>
           <th style="width:32px"></th>
         </tr></thead>
         <tbody id="simpleSourcesBody"></tbody>
@@ -1251,39 +1273,36 @@ function detectColumn(row, candidates) {
   return '';
 }
 
-const MONTH_YR_RE = /^[a-z]{3}\d{2}$/;
-
-// Splits a utm_campaign string back into its parts. Handles date ranges (aug26-dec26),
-// and tells paid from organic using the medium, utm_content and the trailing demographic.
-function parseCampaignParam(utm_campaign, medium, hasContent) {
-  const parts = (utm_campaign || '').split('-');
-  const isPaidMedium = PAID_MEDIUMS_SET.has((medium || '').toLowerCase());
-  const parseAs = (isPaid) => {
-    const body = parts.slice(0, parts.length - (isPaid ? 3 : 0));
-    const n = body.length;
-    if (n < 6) return null;
-    const dateN = (n >= 7 && MONTH_YR_RE.test(body[n-1]) && MONTH_YR_RE.test(body[n-2])) ? 2 : 1;
-    if (n < dateN + 5) return null;
-    const out = {
-      type: isPaid ? 'paid' : 'organic',
-      dates: body.slice(n - dateN).join('-'),
-      prizes: body[n - dateN - 1],
-      partnership: body[n - dateN - 2],
-      sport: body[n - dateN - 3],
-      mechanic: body[n - dateN - 4],
-      campaignSlug: body.slice(0, n - dateN - 4).join('-')
-    };
-    if (isPaid) {
-      out.demo = parts[parts.length - 1];
-      out.audience = parts[parts.length - 2];
-      out.market = parts[parts.length - 3];
+function parseCampaignParam(utm_campaign, medium) {
+  const parts = utm_campaign.split('-');
+  const isPaidMedium = PAID_MEDIUMS_SET.has(medium);
+  // Paid: 9 parts (slug + 8 formula segments)
+  if (parts.length >= 9 && (isPaidMedium || parts.length >= 9)) {
+    const demo        = parts[parts.length-1];
+    const audience    = parts[parts.length-2];
+    const market      = parts[parts.length-3];
+    const dates       = parts[parts.length-4];
+    const prizes      = parts[parts.length-5];
+    const partnership = parts[parts.length-6];
+    const sport       = parts[parts.length-7];
+    const mechanic    = parts[parts.length-8];
+    const campaignSlug= parts.slice(0, parts.length-8).join('-');
+    // Only treat as paid if medium is paid or we got clean values
+    if (isPaidMedium || (market.length <= 6 && /^[a-z0-9_]+$/.test(market))) {
+      return { type:'paid', campaignSlug, mechanic, sport, partnership, prizes, dates, market, audience, demo };
     }
-    return out;
-  };
-  const demoOk = ['all','female','male'].includes(parts[parts.length - 1]);
-  const preferPaid = isPaidMedium || (parts.length >= 9 && (hasContent || demoOk));
-  const res = preferPaid ? (parseAs(true) || parseAs(false)) : parseAs(false);
-  return res || { type: 'unknown', campaignSlug: utm_campaign };
+  }
+  // Organic: 6 parts (slug + 5 formula segments)
+  if (parts.length >= 6) {
+    const dates       = parts[parts.length-1];
+    const prizes      = parts[parts.length-2];
+    const partnership = parts[parts.length-3];
+    const sport       = parts[parts.length-4];
+    const mechanic    = parts[parts.length-5];
+    const campaignSlug= parts.slice(0, parts.length-5).join('-');
+    return { type:'organic', campaignSlug, mechanic, sport, partnership, prizes, dates };
+  }
+  return { type:'unknown', campaignSlug: utm_campaign };
 }
 
 function handleEditFile(file) {
@@ -1294,8 +1313,8 @@ function handleEditFile(file) {
   reader.onload = (e) => {
     try {
       const wb = XLSX.read(e.target.result, { type: 'array' });
-      // Read every sheet (client exports keep Paid and Organic on separate tabs)
-      const rows = wb.SheetNames.flatMap(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { defval: '' }));
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
       if (!rows.length) throw new Error('File appears to be empty.');
       const parsed = parseUtmSpreadsheet(rows);
       window._parsedUtmData = parsed;
@@ -1308,46 +1327,9 @@ function handleEditFile(file) {
   reader.readAsArrayBuffer(file);
 }
 
-function stripUtm(u) {
-  if (!u) return '';
-  const hashAt = u.indexOf('#');
-  const noHash = hashAt >= 0 ? u.slice(0, hashAt) : u;
-  const [b, q] = noHash.split('?');
-  if (!q) return b;
-  const kept = q.split('&').filter(x => x && !/^utm_/i.test(x));
-  return kept.length ? b + '?' + kept.join('&') : b;
-}
-function _titleCase(s) { return String(s || '').replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).trim(); }
-function _mostCommon(arr) {
-  const m = new Map(); arr.forEach(x => m.set(x, (m.get(x) || 0) + 1));
-  let best = '', n = 0; m.forEach((c, k) => { if (c > n) { best = k; n = c; } });
-  return best;
-}
-function _uniq(arr) { return arr.filter((x, i) => arr.indexOf(x) === i); }
-
-// slug -> proper display name, read from the quick-add market buttons so "us" comes back as "USA"
-function getMarketDisplayLookup() {
-  const map = {};
-  document.querySelectorAll('[onclick^="addMarket("]').forEach(el => {
-    const m = (el.getAttribute('onclick') || '').match(/addMarket\('([^']*)','([^']*)'\)/);
-    if (m && m[2] && m[1]) map[m[2]] = m[1];
-  });
-  return map;
-}
-function _marketDisplay(slug, lookup) {
-  if (lookup[slug]) return lookup[slug];
-  return slug.length <= 3 ? slug.toUpperCase() : _titleCase(slug);
-}
-function _audienceDisplay(slug) {
-  const a = (typeof APPROVED_AUDS !== 'undefined' ? APPROVED_AUDS : []).find(x => x.slug === slug);
-  return a ? a.display : _titleCase(slug);
-}
-const _LOCALE_PATH_NAMES = {en:'English',fr:'French',de:'German',es:'Spanish',it:'Italian',pt:'Portuguese',nl:'Dutch',ar:'Arabic',sv:'Swedish',no:'Norwegian',da:'Danish',pl:'Polish',ja:'Japanese',ko:'Korean',zh:'Chinese',hi:'Hindi'};
-
 function parseUtmSpreadsheet(rows) {
   const warnings = [];
-  const entries = [];
-  let skipped = 0;
+  const paidRows = [], organicRows = [];
 
   rows.forEach(row => {
     let utmCampaign = detectColumn(row, ['utm_campaign','Campaign Param','campaignParam']);
@@ -1356,16 +1338,14 @@ function parseUtmSpreadsheet(rows) {
     let utmContent  = detectColumn(row, ['utm_content','Content Param','contentParam']);
     let utmTerm     = detectColumn(row, ['utm_term','Term']);
     let url         = detectColumn(row, ['Final URL','finalUrl','URL','Landing Page','landingPage','url']);
-    const accountCol = detectColumn(row, ['Account / Partner','Account','Partner']);
-    const detailsCol = detectColumn(row, ['Campaign Details','Campaign Name']);
 
-    // If the UTM columns are missing, pull everything from whichever cell holds the tagged link
+    // Fallback: if utm_campaign is missing, scan all cell values for a URL with embedded UTM params
     if (!utmCampaign) {
       const allVals = Object.values(row).map(v => String(v || ''));
       const utmUrl = allVals.find(v => /[?&]utm_campaign=/.test(v));
       if (utmUrl) {
-        const getParam = name => { const m = utmUrl.match(new RegExp('[?&]' + name + '=([^&#]+)')); if (!m) return ''; try { return decodeURIComponent(m[1]).trim(); } catch { return m[1].trim(); } };
-        if (!url || !/utm_/.test(url)) url = utmUrl;
+        const getParam = name => { const m = utmUrl.match(new RegExp('[?&]' + name + '=([^&]+)')); return m ? decodeURIComponent(m[1]).trim() : ''; };
+        if (!url) url = utmUrl;
         utmCampaign = utmCampaign || getParam('utm_campaign');
         utmMedium   = utmMedium   || getParam('utm_medium');
         utmSource   = utmSource   || getParam('utm_source');
@@ -1373,221 +1353,128 @@ function parseUtmSpreadsheet(rows) {
         utmTerm     = utmTerm     || getParam('utm_term');
       }
     }
-    if (!utmCampaign) { if (Object.values(row).some(v => String(v || '').trim())) skipped++; return; }
 
-    const parsed = parseCampaignParam(utmCampaign, utmMedium, !!utmContent);
-    entries.push({ ...parsed, utmMedium, utmSource, utmContent, utmTerm, url, base: stripUtm(url), accountCol, detailsCol });
+    if (!utmCampaign) return;
+
+    const parsed = parseCampaignParam(utmCampaign, utmMedium);
+    const entry = { ...parsed, utmMedium, utmSource, utmContent, utmTerm, url };
+
+    if (PAID_MEDIUMS_SET.has(utmMedium) || parsed.type === 'paid') {
+      paidRows.push(entry);
+    } else {
+      organicRows.push(entry);
+    }
   });
 
-  if (!entries.length) {
+  if (!paidRows.length && !organicRows.length) {
     throw new Error('No recognised UTM rows found. Check that the file has utm_campaign / utm_medium columns, or a column containing full UTM URLs.');
   }
-  if (skipped) warnings.push(`${skipped} row${skipped!==1?'s':''} had no utm_campaign and ${skipped!==1?'were':'was'} skipped.`);
 
-  // If a file mixes campaigns, load the biggest one and say so
-  const known = entries.filter(e => e.type !== 'unknown');
-  const unknownN = entries.length - known.length;
-  if (unknownN) warnings.push(`${unknownN} row${unknownN!==1?'s have':' has'} a campaign string that doesn't match our format and ${unknownN!==1?'were':'was'} left out.`);
-  const pool = known.length ? known : entries;
-  const mainSlug = _mostCommon(pool.map(e => e.campaignSlug));
-  const main = pool.filter(e => e.campaignSlug === mainSlug);
-  const otherN = pool.length - main.length;
-  if (otherN) warnings.push(`This file contains more than one campaign. Loaded "${mainSlug}" (${main.length} rows); ${otherN} row${otherN!==1?'s':''} from other campaigns ${otherN!==1?'were':'was'} left out.`);
+  const allRows = [...paidRows, ...organicRows];
+  const firstParsed = paidRows[0] || organicRows[0];
 
-  const isPaidEntry = e => PAID_MEDIUMS_SET.has(e.utmMedium) || e.type === 'paid';
-  const paidRows = main.filter(isPaidEntry);
-  const organicRows = main.filter(e => !isPaidEntry(e));
-  const first = paidRows[0] || organicRows[0];
-  const campaignSlug = first.campaignSlug || '';
-
-  // ---- Account and campaign name ----
+  // Extract campaign slug & try to identify account
+  const campaignSlug = firstParsed.campaignSlug || '';
   let accountSlug = '', campaignNameSlug = campaignSlug;
+  const knownAccounts = getKnownAccountSlugs();
+  // Find longest matching account prefix
   let bestMatch = '';
-  getKnownAccountSlugs().forEach(acc => {
-    if ((campaignSlug.startsWith(acc + '_') || campaignSlug === acc) && acc.length > bestMatch.length) bestMatch = acc;
+  knownAccounts.forEach(acc => {
+    if (campaignSlug.startsWith(acc + '_') && acc.length > bestMatch.length) bestMatch = acc;
+    else if (campaignSlug === acc && acc.length > bestMatch.length) bestMatch = acc;
   });
-  let accountLabel = '';
   if (bestMatch) {
     accountSlug = bestMatch;
     campaignNameSlug = campaignSlug.slice(bestMatch.length).replace(/^_/, '');
-    accountLabel = document.querySelector(`#accountSelect option[value="${bestMatch}"]`)?.textContent || bestMatch;
-  } else {
-    const fromCol = (paidRows[0] || {}).accountCol || '';
-    if (fromCol) accountLabel = fromCol;
   }
-  const campaignName = (main.find(e => e.detailsCol) || {}).detailsCol || _titleCase(campaignNameSlug);
+  const campaignName = campaignNameSlug.replace(/_/g, ' ');
 
-  // ---- Landing pages (main + per market) ----
-  const landingPage = _mostCommon(main.map(e => e.base).filter(Boolean));
-
-  // ---- Paid: markets, audiences, demographics ----
-  const mktLookup = getMarketDisplayLookup();
-  const marketSlugs = _uniq(paidRows.map(r => r.market).filter(Boolean));
-  const markets = marketSlugs.map(slug => {
-    const bases = paidRows.filter(r => r.market === slug).map(r => r.base).filter(Boolean);
-    const primary = _mostCommon(bases);
-    const extras = _uniq(bases).filter(b => b !== primary);
-    return { display: _marketDisplay(slug, mktLookup), slug, url: (primary && primary !== landingPage) ? primary : '', extraUrls: extras, groupId: null, audiences: null };
+  // Unique markets (from paid rows)
+  const marketSlugsMap = new Map();
+  paidRows.forEach(r => {
+    if (r.market && !marketSlugsMap.has(r.market)) {
+      marketSlugsMap.set(r.market, { slug: r.market, display: r.market.replace(/_/g,' ') });
+    }
   });
-  const audSlugs = _uniq(paidRows.map(r => r.audience).filter(Boolean));
-  const interests = audSlugs.map(slug => ({ slug, display: _audienceDisplay(slug), platforms: [] }));
-  const demos = _uniq(paidRows.map(r => r.demo).filter(Boolean));
+  const markets = [...marketSlugsMap.values()];
 
-  // Different audiences per market?
-  const audsByMarket = {};
-  marketSlugs.forEach(m => { audsByMarket[m] = _uniq(paidRows.filter(r => r.market === m).map(r => r.audience).filter(Boolean)); });
-  const audKey = a => JSON.stringify([...a].sort());
-  const usePerMarketAudiences = marketSlugs.length > 1 && new Set(marketSlugs.map(m => audKey(audsByMarket[m]))).size > 1;
-  if (usePerMarketAudiences) {
-    markets.forEach(m => { m.audiences = audsByMarket[m.slug].map(sl => ({ slug: sl, display: _audienceDisplay(sl), platforms: [] })); });
-  }
-
-  // ---- Paid: channel groups (platforms + creatives, shared or per audience) ----
-  const naContent = 'na-na-na';
-  const toCreative = content => {
-    const p = content.split('-');
-    if (p.length >= 3) return { content, cta: p[0], cd: p.slice(1, -1).join('-'), variant: p[p.length - 1] };
-    return { content, cta: content, cd: 'na', variant: 'na' };
-  };
-  const mediums = _uniq(paidRows.map(r => r.utmMedium));
-  const channelGroups = mediums.map(medium => {
-    const rowsM = paidRows.filter(r => r.utmMedium === medium);
-    const platforms = _uniq(rowsM.map(r => r.utmSource).filter(Boolean));
-    const byAud = {};
-    (audSlugs.length ? audSlugs : ['']).forEach(a => {
-      byAud[a] = _uniq(rowsM.filter(r => !a || r.audience === a).map(r => r.utmContent).filter(c => c && c !== naContent));
-    });
-    const keys = Object.keys(byAud);
-    const sameEverywhere = new Set(keys.map(k => audKey(byAud[k]))).size <= 1;
-    const out = { medium, platforms, perAudMode: !sameEverywhere };
-    if (sameEverywhere) {
-      out.creatives = (byAud[keys[0]] || []).map(toCreative);
-      out.creativesPerAud = null;
-    } else {
-      out.creatives = null;
-      out.creativesPerAud = {};
-      keys.forEach(k => { out.creativesPerAud[k] = byAud[k].map(toCreative); });
+  // Unique audiences
+  const audienceSlugsMap = new Map();
+  paidRows.forEach(r => {
+    if (r.audience && !audienceSlugsMap.has(r.audience)) {
+      audienceSlugsMap.set(r.audience, { slug: r.audience, display: r.audience.replace(/_/g,' ') });
     }
-    return out;
   });
+  const interests = [...audienceSlugsMap.values()];
 
-  // Would rebuilding the form give back the same number of links?
-  if (paidRows.length) {
-    const demoN = Math.max(1, demos.length);
-    let expected = 0;
-    markets.forEach(m => {
-      const audsHere = usePerMarketAudiences ? audsByMarket[m.slug] : audSlugs;
-      (audsHere.length ? audsHere : ['']).forEach(a => {
-        channelGroups.forEach(cg => {
-          const c = cg.perAudMode ? (cg.creativesPerAud[a] || []) : (cg.creatives || []);
-          expected += demoN * cg.platforms.length * Math.max(1, c.length) * Math.max(1, (m.extraUrls || []).length + 1);
-        });
-      });
-    });
-    const actual = _uniq(paidRows.map(r => r.url || (r.utmSource + r.utmContent + r.market + r.audience + r.demo))).length;
-    if (expected !== actual) warnings.push(`The file has ${actual} paid links but rebuilding the form would give ${expected}. Some combinations (for example different creatives per platform or per market) can't be represented exactly. Check the preview against your file before downloading.`);
-  }
+  // Unique demos
+  const demosSet = new Set(paidRows.map(r => r.demo).filter(Boolean));
+  const demos = [...demosSet];
 
-  // ---- Term ----
-  const utmTerm = _mostCommon(paidRows.map(r => r.utmTerm).filter(t => t && t !== 'na')) || '';
-
-  // ---- Organic: locales, restrictions, partner groups ----
-  let organicUrlMode = 'sync';
-  let locales = [];
-  const organicSourceList = [];       // for the preview
-  const organicPartnerGroups = [];
-  const simpleSources = [];
-  if (organicRows.length) {
-    const bases = _uniq(organicRows.map(r => r.base || landingPage));
-    const effUrl = m => m.url || landingPage;
-    const matchMarkets = base => markets.filter(m => effUrl(m) === base);
-    const syncOk = paidRows.length > 0
-      && markets.every(m => !(m.extraUrls || []).length)
-      && new Set(markets.map(effUrl)).size === markets.length
-      && bases.length === markets.length
-      && bases.every(b => matchMarkets(b).length === 1);
-    const nameByBase = {};
-    const used = new Set();
-    bases.forEach((b, i) => {
-      let name;
-      const mm = matchMarkets(b);
-      if (mm.length === 1) name = mm[0].display;
-      else {
-        const lang = (b.match(/\/([a-z]{2})(?:[-_][a-z]{2})?\//i) || [])[1];
-        name = lang ? (_LOCALE_PATH_NAMES[lang.toLowerCase()] || lang.toUpperCase()) : (b === landingPage ? 'Default' : `Locale ${i + 1}`);
-      }
-      let unique = name, k = 2; while (used.has(unique)) unique = `${name} ${k++}`;
-      used.add(unique); nameByBase[b] = unique;
-    });
-    const localeNames = bases.map(b => nameByBase[b]);
-    if (syncOk) {
-      organicUrlMode = 'sync';
-    } else {
-      organicUrlMode = 'separate';
-      if (bases.length > 1 || bases[0] !== landingPage) locales = bases.map(b => ({ display: nameByBase[b], url: b, flag: '' }));
+  // Channel groups: group by medium, collect unique platforms and creatives
+  const cgMap = new Map();
+  paidRows.forEach(r => {
+    const med = r.utmMedium;
+    if (!cgMap.has(med)) cgMap.set(med, { medium:med, platformsSet: new Set(), creatives: [] });
+    const cg = cgMap.get(med);
+    if (r.utmSource) cg.platformsSet.add(r.utmSource);
+    if (r.utmContent) {
+      const [cta, cd, variant] = r.utmContent.split('-');
+      const existing = cg.creatives.find(c => c.content === r.utmContent);
+      if (!existing) cg.creatives.push({ content: r.utmContent, cta: cta||'', cd: cd||'', variant: variant||'' });
     }
-    const useRestrictions = syncOk || locales.length > 1;
+  });
+  const channelGroups = [...cgMap.values()].map(cg => ({
+    medium: cg.medium,
+    platforms: [...cg.platformsSet],
+    creatives: cg.creatives
+  }));
 
-    // Partner groups: use the "Account / Partner" column when it names someone other than the account
-    const acctNorm = s => slugify(s || '');
-    const partnerOf = r => {
-      const v = (r.accountCol || '').trim();
-      if (!v) return '';
-      if (acctNorm(v) === accountSlug || acctNorm(v) === acctNorm(accountLabel)) return '';
-      return v;
-    };
-    const srcMap = new Map(); // partner|medium|source -> set of locale names
-    organicRows.forEach(r => {
-      const key = `${partnerOf(r)}|${r.utmMedium}|${r.utmSource}`;
-      if (!srcMap.has(key)) srcMap.set(key, { partner: partnerOf(r), medium: r.utmMedium, source: r.utmSource, locs: new Set() });
-      srcMap.get(key).locs.add(nameByBase[r.base || landingPage]);
-    });
-    const partnerGroupsMap = new Map();
-    srcMap.forEach(v => {
-      const markets_ = (useRestrictions && v.locs.size < localeNames.length) ? localeNames.filter(n => v.locs.has(n)) : null;
-      const rec = { medium: v.medium, source: v.source, markets: markets_ };
-      organicSourceList.push({ ...rec, partner: v.partner });
-      if (v.partner) {
-        if (!partnerGroupsMap.has(v.partner)) partnerGroupsMap.set(v.partner, { name: v.partner, slug: slugify(v.partner), sources: [] });
-        partnerGroupsMap.get(v.partner).sources.push(rec);
-      } else simpleSources.push(rec);
-    });
-    partnerGroupsMap.forEach(g => organicPartnerGroups.push(g));
-    // The builder only uses "simple sources" when there are no partner groups, so keep the account's own sources in a group
-    if (organicPartnerGroups.length && simpleSources.length) {
-      const nm = accountLabel || 'Account';
-      organicPartnerGroups.unshift({ name: nm, slug: slugify(nm), sources: simpleSources.splice(0) });
+  // Organic sources
+  const orgSrcMap = new Map();
+  organicRows.forEach(r => {
+    const key = `${r.utmMedium}|${r.utmSource}`;
+    if (!orgSrcMap.has(key)) orgSrcMap.set(key, { medium: r.utmMedium, source: r.utmSource });
+  });
+  const organicSources = [...orgSrcMap.values()];
+
+  // Landing page — most common non-empty URL from paid rows (strip UTM params)
+  const urlCounts = new Map();
+  allRows.forEach(r => {
+    if (r.url) {
+      const base = r.url.split('?')[0] + (r.url.includes('?') ? '?' + r.url.split('?')[1].replace(/[?&]?utm_[^&]*/g,'').replace(/^[?&]/,'') : '');
+      const clean = base.replace(/[?&]$/, '');
+      urlCounts.set(clean, (urlCounts.get(clean)||0)+1);
     }
-  }
+  });
+  const landingPage = urlCounts.size ? [...urlCounts.entries()].sort((a,b) => b[1]-a[1])[0][0] : '';
 
-  if (!landingPage) warnings.push('No landing page URL could be found in the file. Add it in Step 1.');
-  const distinctBases = _uniq(main.map(e => e.base).filter(Boolean));
-  if (distinctBases.length > 1) warnings.push(`${distinctBases.length} different landing pages were found. The most common is the main landing page and the others are set as market URLs where they match a market.`);
-  if (first.type === 'unknown') warnings.push('Campaign string format not recognised, so campaign details could not be auto-filled. Please fill in Steps 1 and 2 manually.');
-
-  // ---- State handed to the same restore routine used by templates and history ----
-  const state = {
-    account: accountLabel, accountSelectVal: accountSlug || (accountLabel ? 'custom' : ''),
-    campaignName, campaignSlug, dates: first.dates || '', landingPage, utmTerm,
-    mechanic: first.mechanic || '', sport: first.sport || '', partnership: first.partnership || '', prizes: first.prizes || '',
-    isPaid: paidRows.length > 0, isOrganic: organicRows.length > 0,
-    markets, interests, usePerMarketAudiences,
-    demographics: demos, campaignPartners: [],
-    channelGroups, paidPartnerGroups: [],
-    organicUrlMode, locales,
-    organicPartnerGroups, simpleSources,
-    tplVersion: 3
-  };
+  // Warnings
+  if (urlCounts.size > 1) warnings.push(`${urlCounts.size} different landing page URLs found — we'll use the most common one. You can adjust in Step 1.`);
+  if (firstParsed.type === 'unknown') warnings.push('Campaign slug format not recognised — campaign details could not be auto-filled. Please fill in Steps 1–2 manually.');
+  if (paidRows.length > 0 && channelGroups.length === 0) warnings.push('No channel groups detected — you may need to re-add platforms in Step 3.');
 
   return {
-    hasPaid: paidRows.length > 0, hasOrganic: organicRows.length > 0,
-    totalRows: rows.length, paidCount: paidRows.length, organicCount: organicRows.length,
-    accountSlug, accountLabel, campaignSlug, campaignName,
-    mechanic: state.mechanic, sport: state.sport, partnership: state.partnership, prizes: state.prizes,
-    dates: state.dates, landingPage, utmTerm,
-    markets, interests, demos, channelGroups, usePerMarketAudiences,
-    organicSources: organicSourceList, organicLocales: organicUrlMode === 'sync' ? [] : locales,
-    warnings, state
+    hasPaid: paidRows.length > 0,
+    hasOrganic: organicRows.length > 0,
+    totalRows: rows.length,
+    paidCount: paidRows.length,
+    organicCount: organicRows.length,
+    accountSlug,
+    campaignSlug,
+    campaignName,
+    mechanic: firstParsed.mechanic || '',
+    sport: firstParsed.sport || '',
+    partnership: firstParsed.partnership || '',
+    prizes: firstParsed.prizes || '',
+    dates: firstParsed.dates || '',
+    landingPage,
+    markets,
+    interests,
+    demos,
+    channelGroups,
+    organicSources,
+    warnings
   };
 }
 
@@ -1597,55 +1484,185 @@ function renderEditPreview(data) {
 
   const pTypes = [data.hasPaid && `${data.paidCount} paid`, data.hasOrganic && `${data.organicCount} organic`].filter(Boolean).join(', ');
   let html = `<div class="edit-rows-badge">✓ ${data.totalRows} rows parsed — ${pTypes}</div>`;
-  const item = (label, value, sub) => value ? `<div class="edit-detect-item"><div class="edit-detect-label">${label}</div><div class="edit-detect-value">${value}</div>${sub ? `<div class="edit-detect-sub">${sub}</div>` : ''}</div>` : '';
-  const lab = t => `<span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">${t}</span>`;
 
+  // Campaign info
   html += `<div class="edit-section">
     <div class="edit-section-title">Campaign info</div>
     <div class="edit-detect-grid">
-      ${item('Account', data.accountLabel || data.accountSlug)}
-      ${item('Campaign Name', data.campaignName, data.campaignSlug)}
-      ${item('Mechanic', data.mechanic)}${item('Sport', data.sport)}${item('Partnership', data.partnership)}
-      ${item('Prizes', data.prizes)}${item('Dates', data.dates)}${item('UTM term', data.utmTerm)}
+      ${data.accountSlug ? `<div class="edit-detect-item"><div class="edit-detect-label">Account</div><div class="edit-detect-value">${data.accountSlug}</div></div>` : ''}
+      ${data.campaignName ? `<div class="edit-detect-item"><div class="edit-detect-label">Campaign Name</div><div class="edit-detect-value">${data.campaignName}</div><div class="edit-detect-sub">${data.campaignSlug}</div></div>` : `<div class="edit-detect-item"><div class="edit-detect-label">Campaign Slug</div><div class="edit-detect-value">${data.campaignSlug||'—'}</div></div>`}
+      ${data.mechanic ? `<div class="edit-detect-item"><div class="edit-detect-label">Mechanic</div><div class="edit-detect-value">${data.mechanic}</div></div>` : ''}
+      ${data.sport ? `<div class="edit-detect-item"><div class="edit-detect-label">Sport</div><div class="edit-detect-value">${data.sport}</div></div>` : ''}
+      ${data.partnership ? `<div class="edit-detect-item"><div class="edit-detect-label">Partnership</div><div class="edit-detect-value">${data.partnership}</div></div>` : ''}
+      ${data.prizes ? `<div class="edit-detect-item"><div class="edit-detect-label">Prizes</div><div class="edit-detect-value">${data.prizes}</div></div>` : ''}
+      ${data.dates ? `<div class="edit-detect-item"><div class="edit-detect-label">Dates</div><div class="edit-detect-value">${data.dates}</div></div>` : ''}
       ${data.landingPage ? `<div class="edit-detect-item"><div class="edit-detect-label">Landing Page</div><div class="edit-detect-value" style="font-size:11px;word-break:break-all">${data.landingPage}</div></div>` : ''}
     </div>
   </div>`;
 
+  // Paid details
   if (data.hasPaid) {
     html += `<div class="edit-section">
       <div class="edit-section-title">Paid — markets, audiences & channels</div>
-      ${data.markets.length ? `<div style="margin-bottom:10px">${lab('Markets')}<div class="edit-chips">${data.markets.map(m=>`<span class="edit-chip" title="${m.url || 'main landing page'}">${FLAGS[m.slug]||'🏴'} ${m.display}${m.url ? ' · own URL' : ''}</span>`).join('')}</div></div>` : ''}
-      ${data.interests.length ? `<div style="margin-bottom:10px">${lab('Audiences' + (data.usePerMarketAudiences ? ' (different per market)' : ''))}<div class="edit-chips">${data.interests.map(a=>`<span class="edit-chip-sm">${a.display}</span>`).join('')}</div></div>` : ''}
-      ${data.demos.length ? `<div style="margin-bottom:10px">${lab('Demographics')}<div class="edit-chips">${data.demos.map(d=>`<span class="edit-chip-sm">${d}</span>`).join('')}</div></div>` : ''}
-      ${data.channelGroups.length ? `<div>${lab('Channels')}${data.channelGroups.map(cg=>{
-        const crs = cg.perAudMode ? Object.entries(cg.creativesPerAud).map(([a,l])=>`${a || 'all'}: ${l.length}`).join(' · ') : `${cg.creatives.length} creative${cg.creatives.length!==1?'s':''}: ${cg.creatives.map(c=>`<code>${c.content}</code>`).join(', ') || 'none'}`;
-        return `<div style="margin-top:8px;background:#f8f9fb;border-radius:6px;padding:8px 12px"><strong style="font-size:12px">${cg.medium}</strong> — platforms: ${cg.platforms.map(p=>`<code>${p}</code>`).join(', ')||'none'}<br><span style="font-size:11px;color:var(--muted)">${cg.perAudMode ? 'Creatives differ by audience — ' : ''}${crs}</span></div>`; }).join('')}</div>` : ''}
+      ${data.markets.length ? `<div style="margin-bottom:10px"><span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Markets</span><div class="edit-chips">${data.markets.map(m=>`<span class="edit-chip">${FLAGS[m.slug]||'🏴'} ${m.display}</span>`).join('')}</div></div>` : ''}
+      ${data.interests.length ? `<div style="margin-bottom:10px"><span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Audiences</span><div class="edit-chips">${data.interests.map(a=>`<span class="edit-chip-sm">${a.display}</span>`).join('')}</div></div>` : ''}
+      ${data.demos.length ? `<div style="margin-bottom:10px"><span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Demographics</span><div class="edit-chips">${data.demos.map(d=>`<span class="edit-chip-sm">${d}</span>`).join('')}</div></div>` : ''}
+      ${data.channelGroups.length ? `<div><span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Channels</span>${data.channelGroups.map(cg=>`<div style="margin-top:8px;background:#f8f9fb;border-radius:6px;padding:8px 12px"><strong style="font-size:12px">${cg.medium}</strong> — platforms: ${cg.platforms.map(p=>`<code>${p}</code>`).join(', ')||'none'}<br><span style="font-size:11px;color:var(--muted)">${cg.creatives.length} creative${cg.creatives.length!==1?'s':''}: ${cg.creatives.map(c=>`<code>${c.content}</code>`).join(', ')}</span></div>`).join('')}</div>` : ''}
     </div>`;
   }
 
+  // Organic
   if (data.hasOrganic) {
     html += `<div class="edit-section">
       <div class="edit-section-title">Organic — sources</div>
-      ${data.organicLocales.length ? `<div style="margin-bottom:10px">${lab('Locales')}<div class="edit-chips">${data.organicLocales.map(l=>`<span class="edit-chip-sm" title="${l.url}">${l.display}</span>`).join('')}</div></div>` : ''}
-      <div class="edit-chips">${data.organicSources.map(s=>`<span class="edit-chip-sm">${s.partner ? s.partner + ' · ' : ''}${s.medium} / ${s.source}${s.markets ? ' · ' + s.markets.join(', ') : ''}</span>`).join('')}</div>
+      <div class="edit-chips">${data.organicSources.map(s=>`<span class="edit-chip-sm">${s.medium} / ${s.source}</span>`).join('')}</div>
     </div>`;
   }
 
   document.getElementById('editPreviewContent').innerHTML = html;
+
+  // Warnings
   const warnEl = document.getElementById('editPreviewWarnings');
-  warnEl.innerHTML = data.warnings.length
-    ? `<div class="edit-warn-box"><strong>⚠ Notes</strong><ul>${data.warnings.map(w=>`<li>${w}</li>`).join('')}</ul></div>` : '';
+  if (data.warnings.length) {
+    warnEl.innerHTML = `<div class="edit-warn-box"><strong>⚠ Notes</strong><ul>${data.warnings.map(w=>`<li>${w}</li>`).join('')}</ul></div>`;
+  } else {
+    warnEl.innerHTML = '';
+  }
 }
 
 function loadReconstructedData(data) {
   if (!data) return;
-  const n = data.totalRows || 0;
-  if (!confirm(`Load this file into the builder?\n\nThis rebuilds the campaign setup (markets, audiences, channels, platforms, creatives and sources) from the ${n} row${n!==1?'s':''} in your file so you can change it and generate again.\n\nAnything currently in the form will be replaced.`)) return;
+
+  // Reset form
   doStartOver();
   setMode('create');
-  applyFormState(data.state, 'file');
-  const notes = data.warnings.length ? '\n\nNotes from the import:\n• ' + data.warnings.join('\n• ') : '';
-  if (notes) alert('File loaded.' + notes);
+
+  // --- Step 1: Campaign info ---
+  // Account
+  if (data.accountSlug) {
+    const sel = document.getElementById('accountSelect');
+    for (const opt of sel.options) {
+      if (opt.value === data.accountSlug) { sel.value = opt.value; onAccountSelect(); break; }
+    }
+  }
+  // Campaign name & slug
+  if (data.campaignName) {
+    const nameEl = document.getElementById('campaignName');
+    if (nameEl) { nameEl.value = data.campaignName; }
+  }
+  if (data.campaignSlug) {
+    const slugEl = document.getElementById('campaignSlug');
+    if (slugEl) { slugEl.value = data.campaignSlug; slugLocked = true; }
+  }
+  // Mechanic
+  _setSelectOrCustom('mechanic', data.mechanic);
+  // Sport
+  _setSelectOrCustom('sport', data.sport);
+  // Partnership
+  if (data.partnership && data.partnership !== 'na' && data.partnership !== 'no_partnership') {
+    _setSelectOrCustom('partnership', data.partnership);
+  }
+  // Prizes
+  if (data.prizes) {
+    const prizeSel = document.getElementById('prizes');
+    for (const opt of prizeSel.options) { if (opt.value === data.prizes) { prizeSel.value = opt.value; break; } }
+  }
+  // Dates
+  if (data.dates) { const el = document.getElementById('dates'); if (el) el.value = data.dates; }
+  // Landing page
+  if (data.landingPage) {
+    const el = document.getElementById('landingPage');
+    if (el) { el.value = data.landingPage; el.classList.remove('req-field'); }
+  }
+
+  // --- Step 2: Toggle paid/organic ---
+  if (data.hasPaid && !isPaid) toggleType('paid');
+  if (data.hasOrganic && !isOrganic) toggleType('organic');
+
+  // --- Step 3: Paid details ---
+  if (data.hasPaid) {
+    // Clear default UK market added by doStartOver
+    markets = [];
+    document.getElementById('mktList').innerHTML = '';
+
+    // Add markets
+    data.markets.forEach(m => addMarket(m.display, m.slug));
+
+    // Add audiences
+    data.interests.forEach(a => addInterest(a.slug, a.display));
+
+    // Set demos
+    const dAll = document.getElementById('d-all');
+    if (dAll) { dAll.checked = false; document.getElementById('dp-all')?.classList.remove('on'); }
+    data.demos.forEach(demo => {
+      const cb = document.getElementById(`d-${demo}`);
+      const pill = document.getElementById(`dp-${demo}`);
+      if (cb) { cb.checked = true; if (pill) pill.classList.add('on'); }
+      else if (demo === 'all') { if (dAll) dAll.checked = true; document.getElementById('dp-all')?.classList.add('on'); }
+    });
+
+    // Channel groups — clear default and add from data
+    document.getElementById('channelGroupsContainer').innerHTML = '';
+    data.channelGroups.forEach(cg => {
+      addChannelGroup(cg.medium, true);
+      // Get the ID of the group just added
+      const groups = document.getElementById('channelGroupsContainer').querySelectorAll('.cg-card');
+      const lastGroup = groups[groups.length - 1];
+      if (!lastGroup) return;
+      const gid = lastGroup.dataset.cgid || lastGroup.id?.replace('cg-','');
+      // Add platforms as custom pills
+      cg.platforms.forEach(plat => {
+        // Try toggling built-in pill first
+        const pill = lastGroup.querySelector(`[data-plat="${plat}"]`);
+        if (pill) { if (!pill.classList.contains('on')) pill.click(); }
+        else addCGCustomPlatform && addCGCustomPlatform(gid, plat);
+      });
+      // Creatives
+      cg.creatives.forEach((cr, ci) => {
+        if (ci === 0) {
+          // Fill first row (added by default)
+          const tbody = lastGroup.querySelector('tbody');
+          const firstRow = tbody?.querySelector('tr');
+          if (firstRow) {
+            const rid = firstRow.id?.replace('cgcr-','');
+            if (rid) {
+              const ctaEl = document.getElementById(`cgcr-cta-${rid}`);
+              const cdEl = document.getElementById(`cgcr-cd-${rid}`);
+              const varEl = document.getElementById(`cgcr-var-${rid}`);
+              if (ctaEl) ctaEl.value = cr.cta;
+              if (cdEl) cdEl.value = cr.cd;
+              if (varEl) varEl.value = cr.variant;
+            }
+          }
+        } else {
+          addCGCreative(gid, true);
+          const tbody = lastGroup.querySelector('tbody');
+          const rows = tbody?.querySelectorAll('tr');
+          const lastRow = rows?.[rows.length-1];
+          if (lastRow) {
+            const rid = lastRow.id?.replace('cgcr-','');
+            if (rid) {
+              const ctaEl = document.getElementById(`cgcr-cta-${rid}`);
+              const cdEl = document.getElementById(`cgcr-cd-${rid}`);
+              const varEl = document.getElementById(`cgcr-var-${rid}`);
+              if (ctaEl) ctaEl.value = cr.cta;
+              if (cdEl) cdEl.value = cr.cd;
+              if (varEl) varEl.value = cr.variant;
+            }
+          }
+        }
+      });
+    });
+  }
+
+  // --- Step 4: Organic sources ---
+  if (data.hasOrganic) {
+    data.organicSources.forEach(src => addSimpleSource(src.medium, src.source));
+  }
+
+  scheduleChecklistUpdate();
+  openSection('sec-details');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Helper: set a select to a value, fall back to custom input
@@ -1666,7 +1683,7 @@ function _setSelectOrCustom(id, value) {
 // ================================================================
 // UTM VALIDATOR
 // ================================================================
-const VAL_VALID_MEDIUMS = ['paid_social','ppc','display','paid_search','programmatic','digital_display','digital_social','digital_e-newsletter','digital_mobile','print_newspaper','print_magazine','email','organic_social','organic','app','qrcode','seo','referral','direct','copylink','website'];
+const VAL_VALID_MEDIUMS = ['paid_social','ppc','display','paid_search','programmatic','digital_display','digital_social','digital_e-newsletter','digital_mobile','print_newspaper','print_magazine','email','organic_social','seo','referral','direct','copylink','website'];
 const VAL_SLUG_RE = /^[a-z0-9][a-z0-9_\-]*$/;
 const VAL_DATE_RE = /^(always_on_\d{2,4}|[a-z]{3}\d{2}(-[a-z]{3}\d{2})?)$/i;
 
@@ -1712,8 +1729,8 @@ function handleValFile(file) {
   reader.onload = (e) => {
     try {
       const wb = XLSX.read(e.target.result, { type: 'array' });
-      // Client exports keep Paid and Organic on separate tabs, so check every tab
-      const rows = wb.SheetNames.flatMap(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { defval: '' }));
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
       renderValResults(rows);
     } catch(err) {
       document.getElementById('valResults').innerHTML = `<div style="padding:20px;color:var(--red)">⚠ Could not read file: ${err.message}</div>`;
@@ -1723,37 +1740,29 @@ function handleValFile(file) {
   reader.readAsArrayBuffer(file);
 }
 
-// Extract UTM params from a row — tries named columns first, then scans all values for an embedded UTM link
+// Extract UTM params from a row — tries named columns first, then scans all values for an embedded URL
 function extractUtmFromRow(row) {
-  // Case/spacing-insensitive column lookup so "UTM URL", "Final URL", "Utm Link" etc. all work
-  const norm = k => String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const lookup = {};
-  Object.keys(row).forEach(k => { lookup[norm(k)] = row[k]; });
-  const pick = (...names) => { for (const n of names) { const v = lookup[norm(n)]; if (v !== undefined && String(v).trim() !== '') return String(v).trim(); } return ''; };
+  let url      = row['Final URL'] || row['URL'] || row['url'] || row['finalUrl'] || row['UTM'] || row['Link'] || row['Final UTM Link'] || '';
+  let medium   = row['Medium']   || row['utm_medium']   || '';
+  let source   = row['Source']   || row['Platform']     || row['utm_source']   || '';
+  let campaign = row['Campaign Param'] || row['utm_campaign'] || '';
+  let content  = row['Content Param']  || row['utm_content']  || '';
+  let term     = row['Term']     || row['utm_term']     || '';
+  let slug     = row['Campaign Slug']  || row['Slug']         || '';
 
-  let url      = pick('Final URL','finalUrl','UTM URL','UTM Link','Final UTM Link','Tracking URL','UTM','Link','URL');
-  let medium   = pick('utm_medium','Medium');
-  let source   = pick('utm_source','Source','Platform');
-  let campaign = pick('utm_campaign','Campaign Param','campaignParam');
-  let content  = pick('utm_content','Content Param','contentParam');
-  let term     = pick('utm_term','Term');
-  let slug     = pick('Campaign Slug','Slug');
-
-  // Find the cell that actually holds a UTM link (not just the plain landing page)
-  const hasUtm = v => /[?&]utm_(campaign|medium|source)=/i.test(v);
-  let utmUrl = hasUtm(url) ? url : '';
-  if (!utmUrl) {
-    utmUrl = Object.values(row).map(v => String(v || '').trim()).find(hasUtm) || '';
-    if (utmUrl && !url) url = utmUrl;
-    else if (utmUrl && !hasUtm(url)) url = utmUrl; // the real tracked link, not the bare landing page
-  }
-  if (utmUrl) {
-    const getParam = name => { const m = utmUrl.match(new RegExp('[?&]' + name + '=([^&#]+)', 'i')); if (!m) return ''; try { return decodeURIComponent(m[1]).trim(); } catch { return m[1].trim(); } };
-    if (!medium)   medium   = getParam('utm_medium');
-    if (!source)   source   = getParam('utm_source');
-    if (!campaign) campaign = getParam('utm_campaign');
-    if (!content)  content  = getParam('utm_content');
-    if (!term)     term     = getParam('utm_term');
+  // If utm params still missing, scan every cell value for a URL containing utm params
+  if (!medium || !source || !campaign) {
+    const allVals = Object.values(row).map(v => String(v || ''));
+    const utmUrl  = allVals.find(v => /[?&]utm_campaign=/.test(v) || v.startsWith('https://') || v.startsWith('http://'));
+    if (utmUrl && utmUrl.includes('utm_')) {
+      const getParam = name => { const m = utmUrl.match(new RegExp('[?&]' + name + '=([^&]+)')); return m ? decodeURIComponent(m[1]).trim() : ''; };
+      if (!url)      url      = utmUrl;
+      if (!medium)   medium   = getParam('utm_medium');
+      if (!source)   source   = getParam('utm_source');
+      if (!campaign) campaign = getParam('utm_campaign');
+      if (!content)  content  = getParam('utm_content');
+      if (!term)     term     = getParam('utm_term');
+    }
   }
 
   return { url, medium, source, campaign, content, term, slug };
@@ -1778,19 +1787,12 @@ function valCheckRow(row) {
   if (!medium) {
     issues.push('Missing utm_medium');
     suggestions.push('Add utm_medium= e.g. paid_social, ppc, organic_social, email');
-  } else if (!VAL_VALID_MEDIUMS.includes(medium)) {
-    const m = medium.toLowerCase();
-    const tidy = m.replace(/[\s\-]+/g, '_');
-    const closest = VAL_VALID_MEDIUMS.includes(tidy) ? tidy
-                  : VAL_VALID_MEDIUMS.find(v => v.replace(/_/g,'') === m.replace(/[^a-z0-9]/g,''));
-    if (closest) {
-      issues.push(`utm_medium "${medium}" is not in the standard format`);
-      suggestions.push(`Try: utm_medium=${closest}`);
-    } else if (medium !== m || /\s/.test(medium) || !VAL_SLUG_RE.test(m)) {
-      issues.push(`utm_medium "${medium}" should be lowercase with underscores, no spaces`);
-      suggestions.push(`Standard mediums: ${VAL_VALID_MEDIUMS.slice(0,8).join(', ')}…`);
-    }
-    // otherwise: a clean lowercase custom medium (the builder allows these), so it passes
+  } else if (!VAL_VALID_MEDIUMS.includes(medium.toLowerCase())) {
+    issues.push(`Unrecognised medium: "${medium}"`);
+    // Try to find closest match
+    const closest = VAL_VALID_MEDIUMS.find(v => v.includes(medium.toLowerCase()) || medium.toLowerCase().includes(v));
+    if (closest) suggestions.push(`Did you mean "${closest}"? Valid: ${VAL_VALID_MEDIUMS.slice(0,6).join(', ')}…`);
+    else suggestions.push(`Valid mediums: ${VAL_VALID_MEDIUMS.slice(0,6).join(', ')}…`);
   }
 
   // Source — lowercase, no spaces
@@ -1800,12 +1802,9 @@ function valCheckRow(row) {
   } else if (source !== source.toLowerCase()) {
     issues.push('utm_source should be lowercase');
     suggestions.push(`Try: utm_source=${source.toLowerCase()}`);
-  } else if (/\s/.test(source)) {
+  } else if (source.includes(' ')) {
     issues.push('utm_source has spaces (use underscores)');
     suggestions.push(`Try: utm_source=${source.replace(/\s+/g,'_')}`);
-  } else if (!VAL_SLUG_RE.test(source)) {
-    issues.push('utm_source has invalid characters');
-    suggestions.push('Use lowercase letters, numbers, underscores or hyphens only');
   }
 
   // Campaign param — lowercase, no spaces
@@ -1819,40 +1818,15 @@ function valCheckRow(row) {
     issues.push('utm_campaign has spaces');
     suggestions.push(`Try: utm_campaign=${campaign.replace(/\s+/g,'-')}`);
   } else {
-    // Check structure: {slug}-{mechanic}-{sport}-{partnership}-{prizes}-{dates}[-{market}-{audience}-{demo} for paid]
+    // Check segment count
     const parts = campaign.split('-');
     const isPaidMed = medium && PAID_MEDIUMS_SET.has(medium.toLowerCase());
-    const isPaidFmt = isPaidMed || parts.length >= 9;
-    const tail = isPaidFmt ? 3 : 0;
-    const MONTH_YR = /^[a-z]{3}\d{2}$/;
-    const body = parts.slice(0, Math.max(0, parts.length - tail));
-    // Dates can be a range like aug26-dec26, which adds one extra hyphenated segment
-    const dateSegs = (body.length >= 2 && MONTH_YR.test(body[body.length-1]) && MONTH_YR.test(body[body.length-2])) ? 2 : 1;
-    const expected = (isPaidFmt ? 9 : 6) + (dateSegs - 1);
-    if (isPaidFmt ? parts.length !== expected : parts.length < expected) {
-      issues.push(`utm_campaign has ${parts.length} segment${parts.length!==1?'s':''}, expected ${expected} for ${isPaidFmt ? 'paid' : 'organic'}`);
-      suggestions.push(isPaidFmt
-        ? 'Paid format: {slug}-{mechanic}-{sport}-{partnership}-{prizes}-{dates}-{market}-{audience}-{demo}'
-        : 'Organic format: {slug}-{mechanic}-{sport}-{partnership}-{prizes}-{dates}');
-    } else {
-      // Structure is right, so check the individual values we can be sure about
-      const dates  = body.slice(body.length - dateSegs).join('-');
-      const prizes = body[body.length - dateSegs - 1];
-      if (dates !== 'na' && !VAL_DATE_RE.test(dates)) {
-        issues.push(`Dates "${dates}" not in the expected format`);
-        suggestions.push('Use e.g. oct26, aug26-dec26 or always_on_26');
-      }
-      if (!['t1','t2','t3','na'].includes(prizes)) {
-        issues.push(`Prize tier "${prizes}" not recognised`);
-        suggestions.push('Prize tiers are t1, t2, t3 or na');
-      }
-      if (isPaidFmt) {
-        const demo = parts[parts.length - 1];
-        if (!['all','female','male'].includes(demo)) {
-          issues.push(`Demographic "${demo}" not recognised`);
-          suggestions.push('Demographic should be all, female or male');
-        }
-      }
+    if (isPaidMed && parts.length !== 9) {
+      issues.push(`utm_campaign has ${parts.length} segment${parts.length!==1?'s':''}, expected 9 for paid`);
+      suggestions.push('Paid format: {slug}-{mechanic}-{sport}-{partnership}-{prizes}-{dates}-{market}-{audience}-{demo} (9 segments)');
+    } else if (!isPaidMed && medium && parts.length !== 6 && parts.length < 6) {
+      issues.push(`utm_campaign has ${parts.length} segment${parts.length!==1?'s':''}, expected 6 for organic`);
+      suggestions.push('Organic format: {slug}-{mechanic}-{sport}-{partnership}-{prizes}-{dates} (6 segments)');
     }
   }
 
@@ -2470,7 +2444,7 @@ function renderMarkets() {
       <div class="mkt-cell">
         <label>Display</label>
         <input type="text" placeholder="e.g. UK" value="${m.display}"
-          oninput="onMarketDisplayInput(${i}, this.value)">
+          oninput="markets[${i}].display=this.value; updateMktFlag(${i})">
       </div>
       <div class="mkt-cell">
         <label>Slug (utm_campaign)</label>
@@ -2481,7 +2455,7 @@ function renderMarkets() {
         <label>URL Override <button type="button" onclick="addMarketExtraUrl(${i})" style="margin-left:6px;font-size:10px;padding:1px 7px;border:1px solid var(--teal);border-radius:4px;background:var(--teal-bg);color:var(--teal);cursor:pointer;font-weight:600">+ URL variant</button></label>
         <input type="url" placeholder="https://... (leave blank to use main URL)" value="${m.url}"
           oninput="markets[${i}].url=this.value; if(isOrganic) syncOrganicLocales()">
-        ${(m.extraUrls||[]).map((u,j)=>`<div style="display:flex;gap:4px;margin-top:4px"><input type="url" placeholder="https://... variant URL" value="${u}" style="flex:1" oninput="markets[${i}].extraUrls[${j}]=this.value; if(isOrganic) syncOrganicLocales()"><button class="btn-rm" onclick="removeMarketExtraUrl(${i},${j})" title="Remove URL variant">×</button></div>`).join('')}
+        ${(m.extraUrls||[]).map((u,j)=>`<div style="display:flex;gap:4px;margin-top:4px"><input type="url" placeholder="https://... variant URL" value="${u}" style="flex:1" oninput="markets[${i}].extraUrls[${j}]=this.value"><button class="btn-rm" onclick="removeMarketExtraUrl(${i},${j})" title="Remove URL variant">×</button></div>`).join('')}
       </div>
       <button class="btn-rm" onclick="removeMarket(${i})" title="Remove market">×</button>
     </div>`;
@@ -2502,16 +2476,8 @@ function updateMktFlag(i) {
   if (flag) flag.textContent = getFlag(slug);
 }
 function removeMarket(i) { markets.splice(i,1); renderMarkets(); if(isOrganic) syncOrganicLocales(); scheduleChecklistUpdate(); }
-function addMarketExtraUrl(i) { if(!markets[i].extraUrls) markets[i].extraUrls=[]; markets[i].extraUrls.push(''); renderMarkets(); if(isOrganic) syncOrganicLocales(); }
-function removeMarketExtraUrl(i, j) { markets[i].extraUrls.splice(j,1); renderMarkets(); if(isOrganic) syncOrganicLocales(); scheduleChecklistUpdate(); }
-function onMarketDisplayInput(i, v) {
-  const old = markets[i].display;
-  markets[i].display = v;
-  updateMktFlag(i);
-  renameMktRestriction(old, v);
-  if (isOrganic) syncOrganicLocales();
-  scheduleChecklistUpdate();
-}
+function addMarketExtraUrl(i) { if(!markets[i].extraUrls) markets[i].extraUrls=[]; markets[i].extraUrls.push(''); renderMarkets(); }
+function removeMarketExtraUrl(i, j) { markets[i].extraUrls.splice(j,1); renderMarkets(); }
 function toggleLink(i, j) {
   if (markets[i].groupId !== null && markets[i].groupId === markets[j].groupId) {
     // Unlink
@@ -2524,7 +2490,6 @@ function toggleLink(i, j) {
     markets[j].groupId = gid;
   }
   renderMarkets();
-  if (isOrganic) syncOrganicLocales();
   scheduleChecklistUpdate();
 }
 
@@ -3156,7 +3121,7 @@ function renderLocales() {
     <div class="locale-card${synced?' locale-card--synced':''}">
       <div class="locale-flag-cell"><span id="lf-${i}">${l.flag||'🌐'}</span></div>
       <input type="text" placeholder="Market name" value="${l.display}" ${synced?'readonly style="opacity:.65;background:#f5f7f5;cursor:default"':
-        `oninput="onLocaleNameInput(${i}, this.value)"`}>
+        `oninput="locales[${i}].display=this.value; updateLocaleFlag(${i})"`}>
       <input type="url" placeholder="URL for this market" value="${l.url}" oninput="locales[${i}].url=this.value">
       ${synced ? '<div></div>' : `<button class="btn-rm" onclick="removeLocale(${i})">×</button>`}
     </div>`).join('');
@@ -3177,18 +3142,9 @@ function syncOrganicLocales() {
     // Mirror paid markets → organic locales (names + URLs), expanding extra URL variants
     locales = markets.flatMap(m => {
       const baseFlag = FLAGS[m.slug] || FLAGS[(m.slug||'').toLowerCase()] || inferLocaleFlag(m.display);
-      // Linked markets share one URL override (and its variants), so organic must use that too
-      let urls;
-      if (m.groupId !== null && m.groupId !== undefined) {
-        const members = markets.filter(x => x.groupId === m.groupId);
-        const primary = members.find(x => x.url)?.url || '';
-        const extras = members.flatMap(x => (x.extraUrls||[]).filter(Boolean));
-        urls = [primary, ...extras].filter((u, i, a) => i === 0 || a.indexOf(u) === i);
-      } else {
-        urls = [m.url||'', ...(m.extraUrls||[]).filter(Boolean)];
-      }
-      if (urls.length === 1) return [{display:m.display, url:urls[0], flag:baseFlag}];
-      return urls.map((url, vi) => ({
+      const extraUrls = (m.extraUrls||[]).filter(Boolean);
+      if (!extraUrls.length) return [{display:m.display, url:m.url||'', flag:baseFlag}];
+      return [m.url||'', ...extraUrls].map((url, vi) => ({
         display: vi===0 ? m.display : `${m.display} (variant ${vi+1})`,
         url, flag:baseFlag
       }));
@@ -3213,13 +3169,6 @@ function renderLocaleSyncUI() {
   }
 }
 
-function onLocaleNameInput(i, v) {
-  const old = locales[i].display;
-  locales[i].display = v;
-  renameMktRestriction(old, v);
-  updateLocaleFlag(i);
-  scheduleChecklistUpdate();
-}
 function updateLocaleFlag(i) {
   const flag = inferLocaleFlag(locales[i].display);
   locales[i].flag = flag;
@@ -3231,88 +3180,6 @@ function getOrganicURLs() {
   const mainURL = getV('landingPage');
   if (locales.length===0) return [{display:'Default', url:mainURL, flag:'🌐'}];
   return locales.map(l=>({display:l.display||'Locale', url:l.url||mainURL, flag:l.flag||'🌐'}));
-}
-
-// ================================================================
-// PER-MARKET ORGANIC SOURCES
-// ================================================================
-function mktCellHtml(trId) {
-  return `<td class="mkt-pick"><button type="button" class="mkt-btn" id="${trId}-mkt" onclick="toggleMktMenu('${trId}',event)" title="Choose which markets this source applies to">All markets ▾</button></td>`;
-}
-function getRowMkts(tr) {
-  try { return tr.dataset.mkts ? JSON.parse(tr.dataset.mkts) : null; } catch(e) { return null; }
-}
-function setRowMkts(trId, mkts) {
-  const tr = document.getElementById(trId);
-  if (!tr) return;
-  if (mkts && mkts.length) tr.dataset.mkts = JSON.stringify(mkts); else delete tr.dataset.mkts;
-  const btn = document.getElementById(`${trId}-mkt`);
-  if (btn) {
-    const label = (mkts && mkts.length) ? mkts.join(', ') : 'All markets';
-    btn.textContent = (label.length > 18 ? label.slice(0, 17) + '…' : label) + ' ▾';
-    btn.title = (mkts && mkts.length) ? 'Applies to: ' + label : 'Applies to all markets';
-    btn.classList.toggle('mkt-btn--on', !!(mkts && mkts.length));
-  }
-}
-function closeMktMenus() { document.querySelectorAll('.mkt-menu').forEach(m => m.remove()); }
-function toggleMktMenu(trId, e) {
-  if (e) e.stopPropagation();
-  const existing = document.querySelector(`.mkt-menu[data-for="${trId}"]`);
-  closeMktMenus();
-  if (existing) return;
-  const tr = document.getElementById(trId);
-  const btn = document.getElementById(`${trId}-mkt`);
-  if (!tr || !btn) return;
-  const locs = (locales.length ? locales : []).map(l => l.display).filter(Boolean);
-  const menu = document.createElement('div');
-  menu.className = 'mkt-menu';
-  menu.dataset.for = trId;
-  menu.onclick = ev => ev.stopPropagation();
-  if (!locs.length) {
-    menu.innerHTML = '<div class="mkt-note">Add organic markets or locales first, then choose which sources apply to which.</div>';
-  } else {
-    const sel = getRowMkts(tr);
-    menu.innerHTML = '<div class="mkt-note">Applies to:</div>' + locs.map((n, i) =>
-      `<label class="mkt-opt"><input type="checkbox" value="${i}" ${(!sel || sel.includes(n)) ? 'checked' : ''}> ${n}</label>`).join('');
-    menu.querySelectorAll('input').forEach(cb => cb.onchange = () => {
-      const checked = [...menu.querySelectorAll('input')].filter(c => c.checked).map(c => locs[+c.value]);
-      if (!checked.length) { cb.checked = true; return; } // must keep at least one
-      setRowMkts(trId, checked.length === locs.length ? null : checked);
-      scheduleChecklistUpdate();
-    });
-  }
-  const r = btn.getBoundingClientRect();
-  menu.style.top = (r.bottom + window.scrollY + 4) + 'px';
-  menu.style.left = (r.left + window.scrollX) + 'px';
-  document.body.appendChild(menu);
-}
-document.addEventListener('click', closeMktMenus);
-// Locales that apply to a source (all of them unless the source is restricted)
-// Keep per-source market restrictions in step when a market / locale is renamed
-function renameMktRestriction(oldName, newName) {
-  if (!oldName || oldName === newName) return;
-  document.querySelectorAll('#pgContainer tr[data-mkts], #simpleSourcesBody tr[data-mkts]').forEach(tr => {
-    const list = getRowMkts(tr);
-    if (list && list.includes(oldName)) setRowMkts(tr.id, list.map(n => n === oldName ? newName : n));
-  });
-}
-// Sources limited to a market name that no longer exists (they would silently produce no links)
-function getStaleMktRestrictions() {
-  const valid = new Set(getOrganicURLs().map(l => l.display));
-  const out = [];
-  document.querySelectorAll('#pgContainer tr[data-mkts], #simpleSourcesBody tr[data-mkts]').forEach(tr => {
-    const list = getRowMkts(tr) || [];
-    const missing = list.filter(n => !valid.has(n));
-    if (!missing.length) return;
-    const pre = tr.id.startsWith('pgr-') ? 'pgr' : 'ssr';
-    const rid = tr.id.replace(/^(pgr|ssr)-/, '');
-    out.push({ source: getV(`${pre}-src-${rid}`) || '(blank source)', missing });
-  });
-  return out;
-}
-function localesForSource(src, organicURLs) {
-  if (!src.markets || !src.markets.length) return organicURLs;
-  return organicURLs.filter(loc => src.markets.includes(loc.display));
 }
 
 // ================================================================
@@ -3339,7 +3206,6 @@ function addSimpleSource(medium, source) {
     </td>
     <td><input type="text" id="ssr-src-${rid}" class="mono" style="width:100%" value="${source}"
       placeholder="e.g. instagram_story" oninput="scheduleChecklistUpdate()"></td>
-    ${mktCellHtml(`ssr-${rid}`)}
     <td><button class="btn-rm" onclick="document.getElementById('ssr-${rid}').remove(); scheduleChecklistUpdate()">×</button></td>`;
   tbody.appendChild(tr);
   scheduleChecklistUpdate();
@@ -3358,7 +3224,7 @@ function getSimpleSources() {
     const selVal = document.getElementById(`ssr-med-${rid}`)?.value || 'organic_social';
     const med = selVal === '_custom' ? (getV(`ssr-cmed-${rid}`) || 'organic') : selVal;
     const src = getV(`ssr-src-${rid}`);
-    if (src) sources.push({medium: med, source: slugify(src), markets: getRowMkts(tr)});
+    if (src) sources.push({medium: med, source: slugify(src)});
   });
   return sources;
 }
@@ -3506,7 +3372,6 @@ function addPartnerGroup(name, skipFocus, partnerSlug) {
       <thead><tr>
         <th style="width:160px">Medium (utm_medium)</th>
         <th>Source (utm_source) — edit freely</th>
-        <th style="width:150px">Markets</th>
         <th style="width:32px"></th>
       </tr></thead>
       <tbody id="pg-rows-${id}"></tbody>
@@ -3566,7 +3431,6 @@ function addPGRow(groupId, medium, suffix) {
     </td>
     <td><input type="text" id="pgr-src-${rid}" class="mono" style="width:100%" value="${source}"
       placeholder="e.g. lions_instagram_story" oninput="scheduleChecklistUpdate()"></td>
-    ${mktCellHtml(`pgr-${rid}`)}
     <td><button class="btn-rm" onclick="document.getElementById('pgr-${rid}').remove(); scheduleChecklistUpdate()">×</button></td>`;
   tbody.appendChild(tr);
   scheduleChecklistUpdate();
@@ -3595,7 +3459,7 @@ function getPartnerGroups() {
       const selVal = document.getElementById(`pgr-med-${rid}`)?.value || 'organic_social';
       const med = selVal === '_custom' ? (getV(`pgr-cmed-${rid}`) || 'organic') : selVal;
       const src = getV(`pgr-src-${rid}`);
-      if (src) sources.push({medium:med, source:slugify(src), markets:getRowMkts(tr)});
+      if (src) sources.push({medium:med, source:slugify(src)});
     });
     if (sources.length) groups.push({name, slug, sources});
   });
@@ -3752,7 +3616,6 @@ function updateChecklist() {
 
     const globalErrs = [];
     if (!isValidUrl(landing)) globalErrs.push('Landing page URL missing or invalid');
-    getStaleMktRestrictions().forEach(x => globalErrs.push(`"${x.source}" is limited to ${x.missing.join(', ')}, which is no longer an organic market. Update its Markets dropdown.`));
 
     let rowsHtml = '';
     let rowCount = 0;
@@ -3761,7 +3624,7 @@ function updateChecklist() {
       const simpleSrcs = getSimpleSources();
       if (!simpleSrcs.length) globalErrs.push('No sources added');
       simpleSrcs.forEach(src => {
-        localesForSource(src, organicURLs).forEach(loc => {
+        organicURLs.forEach(loc => {
           rowCount++;
           const rowErrors = [];
           const rowUrl = loc.url || landing;
@@ -3784,7 +3647,7 @@ function updateChecklist() {
       if (!partnerGroups.length) globalErrs.push('No partners / sources added');
       partnerGroups.forEach(g => {
         g.sources.forEach(src => {
-          localesForSource(src, organicURLs).forEach(loc => {
+          organicURLs.forEach(loc => {
             rowCount++;
             const rowErrors = [];
             const rowUrl = loc.url || landing;
@@ -3819,11 +3682,11 @@ function updateChecklist() {
     let formula = '';
     if (simpleMode) {
       const ss = getSimpleSources().length;
-      formula = ss ? `<div class="cl-formula">${ss} source${ss!==1?'s':''} across ${organicURLs.length} locale${organicURLs.length!==1?'s':''} = <strong>${rowCount} organic UTM rows</strong></div>` : '';
+      formula = ss ? `<div class="cl-formula">${ss} source${ss!==1?'s':''} × ${organicURLs.length} locale${organicURLs.length!==1?'s':''} = <strong>${rowCount} organic UTM rows</strong></div>` : '';
     } else {
       const totalSources = partnerGroups.reduce((n,g) => n + g.sources.length, 0);
       formula = partnerGroups.length
-        ? `<div class="cl-formula">${totalSources} source${totalSources!==1?'s':''} across ${organicURLs.length} locale${organicURLs.length!==1?'s':''} = <strong>${rowCount} organic UTM rows</strong></div>` : '';
+        ? `<div class="cl-formula">${totalSources} source${totalSources!==1?'s':''} × ${organicURLs.length} locale${organicURLs.length!==1?'s':''} = <strong>${rowCount} organic UTM rows</strong></div>` : '';
     }
 
     html += `<div class="cl-section">
@@ -3846,7 +3709,7 @@ function updateChecklist() {
 // ================================================================
 // GENERATE
 // ================================================================
-function _buildLinks() {
+function generate() {
   const account      = getV('account');
   const campaignName = getV('campaignName');
   const slug         = getV('campaignSlug') || slugify(campaignName);
@@ -3858,6 +3721,15 @@ function _buildLinks() {
   const landingPage  = getV('landingPage');
 
   if (!landingPage) { alert('Please enter the main Landing Page URL — this is required.'); document.getElementById('landingPage').focus(); return; }
+
+  const _existing = generatedData.paid.length + generatedData.organic.length;
+  if (_existing > 0) {
+    const _append = confirm(`You already have ${_existing} UTM${_existing!==1?'s':''} generated.\n\n• OK → add to existing results\n• Cancel → replace with new results`);
+    if (!_append) { generatedData = {paid:[], organic:[]}; discardedData = []; }
+    // if _append === true, keep existing and accumulate below
+  } else {
+    generatedData = {paid:[], organic:[]}; discardedData = [];
+  }
 
   // PAID
   if (isPaid) {
@@ -3918,14 +3790,11 @@ function _buildLinks() {
     const organicURLs = getOrganicURLs();
     const campaignParam = [slug,mechanic,sport,partnership,prizes,dates].join('-');
 
-    const _stale = getStaleMktRestrictions();
-    if (_stale.length && !confirm('Some organic sources are limited to a market that no longer exists, so they may produce no links:\n\n' + _stale.map(x => '• ' + x.source + ' (' + x.missing.join(', ') + ')').join('\n') + '\n\nOK to continue anyway, or Cancel to fix their Markets dropdown first.')) return;
-
     if (simpleMode) {
       const simpleSrcs = getSimpleSources();
       if (!simpleSrcs.length) { alert('Please add at least one source in Simple Sources.'); return; }
       simpleSrcs.forEach(src => {
-        localesForSource(src, organicURLs).forEach(loc => {
+        organicURLs.forEach(loc => {
           const url = loc.url || landingPage;
           generatedData.organic.push({
             campaignName, dates, landingPage:url, locale:loc.display,
@@ -3940,7 +3809,7 @@ function _buildLinks() {
     } else {
       partnerGroups.forEach(g => {
         g.sources.forEach(src => {
-          localesForSource(src, organicURLs).forEach(loc => {
+          organicURLs.forEach(loc => {
             const url = loc.url || landingPage;
             generatedData.organic.push({
               campaignName, dates, landingPage:url, locale:loc.display,
@@ -3957,47 +3826,10 @@ function _buildLinks() {
   }
 
   if (!generatedData.paid.length && !generatedData.organic.length) { alert('No UTMs generated — please check your inputs.'); return; }
-  return true;
-}
 
-// Builds the links into a fresh set first, so a failed check never wipes your existing results,
-// and (when you already have links) only brings in the ones that are genuinely new.
-function generate() {
-  const prev = generatedData, prevBin = discardedData;
-  generatedData = { paid: [], organic: [] };
-  const ok = _buildLinks();
-  if (!ok) { generatedData = prev; discardedData = prevBin; return; }
-
-  const fresh = generatedData;
-  const freshTotal = fresh.paid.length + fresh.organic.length;
-  const prevTotal = prev.paid.length + prev.organic.length;
-  let note = `You have generated ${freshTotal} UTM${freshTotal!==1?'s':''}.`;
-
-  if (prevTotal > 0) {
-    const seen = new Set([...prev.paid, ...prev.organic, ...prevBin.map(d => d.row)].map(r => r.finalUrl));
-    const newPaid = fresh.paid.filter(r => !seen.has(r.finalUrl));
-    const newOrg  = fresh.organic.filter(r => !seen.has(r.finalUrl));
-    const newCount = newPaid.length + newOrg.length;
-    const skipped = freshTotal - newCount;
-    if (newCount === 0) {
-      generatedData = prev; discardedData = prevBin;
-      alert(`No new links to add: all ${freshTotal} link${freshTotal!==1?'s':''} already exist in your results${prevBin.length ? ' or in the bin' : ''}.`);
-      return;
-    }
-    const add = confirm(`You already have ${prevTotal} link${prevTotal!==1?'s':''} generated.\n\n• OK → add only the ${newCount} new link${newCount!==1?'s':''}` + (skipped ? ` (${skipped} that already exist will be skipped)` : '') + `\n• Cancel → replace everything with these ${freshTotal} link${freshTotal!==1?'s':''}`);
-    if (add) {
-      generatedData = { paid: [...prev.paid, ...newPaid], organic: [...prev.organic, ...newOrg] };
-      discardedData = prevBin;
-      const t = generatedData.paid.length + generatedData.organic.length;
-      note = `${newCount} new UTM${newCount!==1?'s':''} added${skipped ? ` (${skipped} already existed and ${skipped!==1?'were':'was'} skipped)` : ''}. You now have ${t} in total.`;
-    } else {
-      generatedData = fresh; discardedData = [];
-    }
-  } else {
-    generatedData = fresh; discardedData = [];
-  }
-
-  document.getElementById('modalBodyText').textContent = `${note} Review every link carefully before downloading — errors in UTM parameters cannot be easily fixed after a campaign goes live.`;
+  // Show confirmation modal
+  const total = generatedData.paid.length + generatedData.organic.length;
+  document.getElementById('modalBodyText').textContent = `You have generated ${total} UTM${total!==1?'s':''}. Review every link carefully before downloading — errors in UTM parameters cannot be easily fixed after a campaign goes live.`;
   showGenModal();
 }
 
@@ -4035,30 +3867,14 @@ function renderPreview() {
     tabs.appendChild(t);
   }
 
-  // Flag identical links so they can be removed with the ×
-  const dupMap = rows => { const m = new Map(); rows.forEach((r,i) => { const k = r.finalUrl; if (!m.has(k)) m.set(k, []); m.get(k).push(i); }); return m; };
-  const dupBadge = (map, rows, i) => {
-    const idxs = map.get(rows[i].finalUrl) || [];
-    if (idxs.length < 2) return '';
-    const others = idxs.filter(x => x !== i).map(x => x + 1).join(', ');
-    return `<span class="dup-flag" title="Duplicate: identical to row ${others}. Click × to remove the ones you don't need.">!</span>`;
-  };
-  const dupBanner = (map, type) => {
-    let extra = 0; map.forEach(a => { if (a.length > 1) extra += a.length - 1; });
-    return extra ? `<div class="dup-banner">⚠ ${extra} duplicate link${extra!==1?'s':''} found. Rows marked <span class="dup-flag" style="margin:0">!</span> are identical. Remove the ones you don't need with ×, or <button onclick="removeDuplicates('${type}')">Remove all duplicate copies</button></div>` : '';
-  };
-  const paidDups = dupMap(generatedData.paid), orgDups = dupMap(generatedData.organic);
-  const dupTotal = [paidDups, orgDups].reduce((n, m) => { m.forEach(a => { if (a.length > 1) n += a.length - 1; }); return n; }, 0);
-  if (dupTotal) document.getElementById('genInfo').textContent += ` · ⚠ ${dupTotal} duplicate${dupTotal!==1?'s':''}`;
-
   if (generatedData.paid.length) {
     makeTab(`Paid <span class="pcount">${generatedData.paid.length}</span>`, 'paid', true);
     const panel = document.createElement('div');
     panel.setAttribute('data-panel','paid');
-    panel.innerHTML = dupBanner(paidDups, 'paid') + `<div class="prev-wrap"><table class="prev-tbl">
+    panel.innerHTML = `<div class="prev-wrap"><table class="prev-tbl">
       <thead><tr><th>#</th><th>Market</th><th>Audience</th><th>Demo</th><th>Platform</th><th>utm_campaign</th><th>utm_content</th><th>utm_term</th><th>Final URL</th><th style="width:28px"></th></tr></thead>
-      <tbody>${generatedData.paid.map((r,i)=>`<tr class="${(paidDups.get(r.finalUrl)||[]).length>1?'row-dup':''}">
-        <td>${i+1}${dupBadge(paidDups, generatedData.paid, i)}</td><td>${r.market}</td><td>${r.channelTargeting}</td><td>${r.audienceTargeting}</td><td>${r.platform}</td>
+      <tbody>${generatedData.paid.map((r,i)=>`<tr>
+        <td>${i+1}</td><td>${r.market}</td><td>${r.channelTargeting}</td><td>${r.audienceTargeting}</td><td>${r.platform}</td>
         <td class="mc">${r.campaignParam}</td><td class="mc">${r.contentParam}</td><td class="mc">${r.term}</td>
         <td class="url-cell"><span title="${r.finalUrl}">${r.finalUrl.length>60?r.finalUrl.slice(0,60)+'…':r.finalUrl}</span><button class="copy-btn" onclick="copyUtmLink(this,'${r.finalUrl.replace(/'/g,"\\'")}')">Copy</button></td>
         <td><button class="prev-del-btn" onclick="deleteUtmRow('paid',${i})" title="Remove this link">×</button></td>
@@ -4073,10 +3889,10 @@ function renderPreview() {
     const panel = document.createElement('div');
     panel.setAttribute('data-panel','organic');
     if (!first) panel.classList.add('hidden');
-    panel.innerHTML = dupBanner(orgDups, 'organic') + `<div class="prev-wrap"><table class="prev-tbl">
+    panel.innerHTML = `<div class="prev-wrap"><table class="prev-tbl">
       <thead><tr><th>#</th><th>Partner</th><th>Locale</th><th>utm_medium</th><th>utm_source</th><th>utm_campaign</th><th>Final URL</th><th style="width:28px"></th></tr></thead>
-      <tbody>${generatedData.organic.map((r,i)=>`<tr class="${(orgDups.get(r.finalUrl)||[]).length>1?'row-dup':''}">
-        <td>${i+1}${dupBadge(orgDups, generatedData.organic, i)}</td><td>${r.partnerName}</td><td>${r.locale}</td><td>${r.medium}</td><td>${r.source}</td>
+      <tbody>${generatedData.organic.map((r,i)=>`<tr>
+        <td>${i+1}</td><td>${r.partnerName}</td><td>${r.locale}</td><td>${r.medium}</td><td>${r.source}</td>
         <td class="mc">${r.campaignParam}</td>
         <td class="url-cell"><span title="${r.finalUrl}">${r.finalUrl.length>60?r.finalUrl.slice(0,60)+'…':r.finalUrl}</span><button class="copy-btn" onclick="copyUtmLink(this,'${r.finalUrl.replace(/'/g,"\\'")}')">Copy</button></td>
         <td><button class="prev-del-btn" onclick="deleteUtmRow('organic',${i})" title="Remove this link">×</button></td>
@@ -4115,20 +3931,6 @@ function deleteUtmRow(type, idx) {
   discardedData.push({ type, row: removed });
   renderPreview();
   // Keep the same tab active after re-render
-  const tabName = type === 'paid' ? 'Paid' : 'Organic';
-  document.getElementById('prevTabs')?.querySelectorAll('.ptab').forEach(t => {
-    if (t.textContent.trim().startsWith(tabName)) t.click();
-  });
-}
-
-function removeDuplicates(type) {
-  const seen = new Set(), keep = [];
-  generatedData[type].forEach(r => {
-    if (seen.has(r.finalUrl)) discardedData.push({ type, row: r });
-    else { seen.add(r.finalUrl); keep.push(r); }
-  });
-  generatedData[type] = keep;
-  renderPreview();
   const tabName = type === 'paid' ? 'Paid' : 'Organic';
   document.getElementById('prevTabs')?.querySelectorAll('.ptab').forEach(t => {
     if (t.textContent.trim().startsWith(tabName)) t.click();
@@ -4381,8 +4183,6 @@ function captureFormState() {
 
   // Organic partner groups
   state.organicPartnerGroups = getPartnerGroups();
-  state.simpleSources = getSimpleSources();
-  state.tplVersion = 3;
 
   return state;
 }
@@ -4391,14 +4191,7 @@ function saveTemplate() {
   const name = prompt('Template name:');
   if (!name || !name.trim()) return;
   const tpls = getTemplates();
-  const entry = { name: name.trim(), created: Date.now(), state: captureFormState() };
-  const existing = tpls.findIndex(t => t.name.toLowerCase() === entry.name.toLowerCase());
-  if (existing >= 0) {
-    if (!confirm(`A template called "${tpls[existing].name}" already exists. Replace it with the current setup?`)) return;
-    tpls[existing] = entry;
-  } else {
-    tpls.push(entry);
-  }
+  tpls.push({ name: name.trim(), created: Date.now(), state: captureFormState() });
   saveTemplates(tpls);
   renderTemplateBar();
 }
@@ -4409,109 +4202,78 @@ function loadTemplate(idx) {
   if (!tpl) return;
   if (!confirm(`Load template "${tpl.name}"? This will replace your current campaign fields.`)) return;
   doStartOver();
-  applyFormState(tpl.state || {}, 'template');
+  applyFormState(tpl.state);
 }
 
-// Restores a saved form snapshot (used by templates and by Edit / Duplicate in campaign history).
-// Call doStartOver() first.
-function applyFormState(s, label) {
-  const failed = [];
-  // Each step is isolated so one failure can't stop the rest of the template loading
-  const step = (name, fn) => { try { fn(); } catch (err) { console.error('Template restore failed at: ' + name, err); failed.push(name); } };
+// Shared restore routine — used by both templates and campaign history
+function applyFormState(s) {
+  if (!s) return;
 
-  // Remove the defaults doStartOver seeds (UK market + blank channel group)
-  step('defaults', () => {
-    markets = [];
-    document.getElementById('mktList').innerHTML = '';
-    document.getElementById('channelGroupsContainer').innerHTML = '';
+  // ── Basic fields ──────────────────────────────────────────────────
+  ['account','campaignName','campaignSlug','dates','landingPage','utmTerm'].forEach(id => {
+    const el = document.getElementById(id); if (el && s[id] !== undefined) el.value = s[id];
   });
+  if (s.accountSelectVal) {
+    const sel = document.getElementById('accountSelect');
+    if (sel) { sel.value = s.accountSelectVal; onAccountSelect(); }
+  }
+  ['mechanic','sport','partnership','prizes'].forEach(id => { _setSelectOrCustom(id, s[id] || ''); });
 
-  // ── Campaign details ──────────────────────────────────────────────
-  step('campaign details', () => {
-    ['account','campaignName','dates','landingPage','utmTerm'].forEach(id => {
-      const el = document.getElementById(id); if (el && s[id] !== undefined) el.value = s[id];
-    });
-    if (s.landingPage) document.getElementById('landingPage')?.classList.remove('req-field');
-    if (s.accountSelectVal) {
-      const sel = document.getElementById('accountSelect');
-      if (sel) { sel.value = s.accountSelectVal; onAccountSelect(); }
-      if (s.accountSelectVal === 'custom') { const ci = document.getElementById('accountCustom'); if (ci) ci.value = s.account || ''; }
-      if (s.account !== undefined) document.getElementById('account').value = s.account;
-    }
-    ['mechanic','sport','partnership','prizes'].forEach(id => {
-      // a custom choice is saved as 'custom' plus its text in <id>_custom
-      _setSelectOrCustom(id, s[id] === 'custom' ? (s[id + '_custom'] || '') : (s[id] || ''));
-    });
-    if (s.campaignSlug) { document.getElementById('campaignSlug').value = s.campaignSlug; slugLocked = true; }
-  });
-
-  // ── Audiences (interests) ─────────────────────────────────────────
-  step('audiences', () => {
-    interests = [];
-    (s.interests || []).forEach(int => {
-      addInterest(int.slug, int.display);
-      const t = interests.find(x => x.slug === int.slug);
-      if (t) t.platforms = [...(int.platforms || [])];
-    });
-  });
+  // ── Section toggles ───────────────────────────────────────────────
+  if (s.isPaid) {
+    isPaid = true;
+    document.getElementById('sec-paid')?.classList.remove('hidden');
+    document.getElementById('sec-paid')?.classList.add('card--open');
+  }
+  if (s.isOrganic) {
+    isOrganic = true;
+    document.getElementById('sec-organic')?.classList.remove('hidden');
+    document.getElementById('sec-organic')?.classList.add('card--open');
+  }
 
   // ── Markets ───────────────────────────────────────────────────────
-  step('markets', () => {
-    markets = (s.markets || []).map(m => ({ display: m.display, slug: m.slug, url: m.url || '', extraUrls: m.extraUrls || [], groupId: m.groupId ?? null, audiences: m.audiences || null }));
+  if (s.markets && s.markets.length) {
+    markets = [];
+    s.markets.forEach(m => markets.push({ display: m.display, slug: m.slug, url: m.url||'', extraUrls: m.extraUrls||[], groupId: m.groupId, audiences: m.audiences||[] }));
     renderMarkets();
-    if (s.usePerMarketAudiences) {
-      const tog = document.getElementById('perMarketAudToggle');
-      if (tog) { tog.checked = true; togglePerMarketAud(); }
-    }
-  });
+  }
+
+  // ── Interests (audience tags) ─────────────────────────────────────
+  if (s.interests && s.interests.length) {
+    interests = [];
+    s.interests.forEach(int => addInterest(int.slug, int.display));
+  }
+
+  // ── Campaign partners ─────────────────────────────────────────────
+  if (s.campaignPartners && s.campaignPartners.length) {
+    campaignPartners = [];
+    s.campaignPartners.forEach(p => addPartner(p.slug, p.name));
+  }
+
+  // ── Per-market audiences toggle ───────────────────────────────────
+  if (s.usePerMarketAudiences) {
+    usePerMarketAudiences = true;
+    const tog = document.getElementById('perMarketAudToggle');
+    if (tog) { tog.checked = true; document.getElementById('perMarketAudSection')?.classList.remove('hidden'); }
+  }
 
   // ── Demographics ──────────────────────────────────────────────────
-  step('demographics', () => {
-    ['all','female','male'].forEach(v => {
-      const cb = document.getElementById(`d-${v}`);
-      if (cb) cb.checked = false;
-      document.getElementById(`dp-${v}`)?.classList.remove('on');
-    });
-    const demos = (s.demographics && s.demographics.length) ? s.demographics : ['all'];
-    demos.forEach(v => {
-      const cb = document.getElementById(`d-${v}`);
-      if (cb) { cb.checked = true; document.getElementById(`dp-${v}`)?.classList.add('on'); }
-    });
+  ['all','female','male'].forEach(v => {
+    document.getElementById(`d-${v}`) && (document.getElementById(`d-${v}`).checked = false);
+    document.getElementById(`dp-${v}`)?.classList.remove('on');
+  });
+  const demos = (s.demographics && s.demographics.length) ? s.demographics : ['all'];
+  demos.forEach(v => {
+    const cb = document.getElementById(`d-${v}`);
+    if (cb) { cb.checked = true; document.getElementById(`dp-${v}`)?.classList.add('on'); }
   });
 
-  // ── Campaign partners (before organic is switched on, so no duplicate groups are auto-made) ──
-  step('campaign partners', () => {
-    campaignPartners = [];
-    (s.campaignPartners || []).forEach(p => addPartner(p.slug, p.name));
-  });
-
-  // ── Turn on Paid / Organic (sets the type buttons and shows the sections) ──
-  organicUrlMode = s.organicUrlMode || 'sync';
-  step('paid/organic switches', () => {
-    if (s.isPaid) toggleType('paid');
-    if (s.isOrganic) toggleType('organic');
-  });
-
-  // ── Paid: channel groups ──────────────────────────────────────────
-  const CTA_KNOWN = ['enter_now','find_out_more','book_now','shop_now','watch_now','get_tickets','learn_more','sign_up','download','na'];
-  const VAR_KNOWN = ['na','a','b','c','copy1','copy2','copy3'];
-  const fillCreativeRow = (cid, c, p) => { // p = id prefix: 'cg' or 'cgpa'
-    const ctaSel = document.getElementById(`${p}cta-${cid}`);
-    if (ctaSel) {
-      ctaSel.value = CTA_KNOWN.includes(c.cta) ? c.cta : 'custom';
-      if (!CTA_KNOWN.includes(c.cta)) { const cc = document.getElementById(`${p}cta-c-${cid}`); if (cc) { cc.value = c.cta; cc.classList.remove('hidden'); } }
-    }
-    const cdEl = document.getElementById(`${p}cd-${cid}`);
-    if (cdEl) cdEl.value = c.cd === 'na' ? '' : (c.cd || '');
-    const varSel = document.getElementById(`${p}var-${cid}`);
-    if (varSel) {
-      varSel.value = VAR_KNOWN.includes(c.variant) ? c.variant : 'custom';
-      if (!VAR_KNOWN.includes(c.variant)) { const vc = document.getElementById(`${p}var-c-${cid}`); if (vc) { vc.value = c.variant; vc.classList.remove('hidden'); } }
-    }
-  };
-  step('channel groups', () => {
-    (s.channelGroups || []).forEach(g => {
-      const isStdMed = !!CG_MEDIUM_LABELS[g.medium] && g.medium !== 'custom';
+  // ── Channel groups ────────────────────────────────────────────────
+  if (s.channelGroups && s.channelGroups.length) {
+    const CTA_KNOWN = ['enter_now','find_out_more','book_now','shop_now','watch_now','get_tickets','learn_more','sign_up','download','na'];
+    const VAR_KNOWN = ['na','a','b','c','copy1','copy2','copy3'];
+    s.channelGroups.forEach(g => {
+      const isStdMed = !!CG_MEDIUM_LABELS[g.medium];
       addChannelGroup(isStdMed ? g.medium : 'custom', true);
       const gid = cgGroupId;
       if (!isStdMed) {
@@ -4520,47 +4282,58 @@ function applyFormState(s, label) {
         const ci = document.getElementById(`cg-med-c-${gid}`);
         if (ci) { ci.value = g.medium; ci.classList.remove('hidden'); }
       }
+      // Platforms
       (g.platforms || []).forEach(p => {
         if (CG_PLATS.includes(p)) {
           const cb = document.getElementById(`cg-p-${gid}-${p}`);
-          if (cb) { cb.checked = true; document.getElementById(`cg-pp-${gid}-${p}`)?.classList.add('on'); }
+          const pill = document.getElementById(`cg-pp-${gid}-${p}`);
+          if (cb) { cb.checked = true; pill?.classList.add('on'); }
         } else {
           const inp = document.getElementById(`cg-custom-plat-input-${gid}`);
           if (inp) { inp.value = p; addCGCustomPlatform(gid); }
         }
       });
-      // Shared creatives (replace the default blank row)
-      const tbody = document.getElementById(`cg-creatives-${gid}`);
-      if (tbody) tbody.innerHTML = '';
-      const shared = (g.creatives || []).filter(c => c.content && !(c.cta==='na' && c.cd==='na' && c.variant==='na'));
-      if (!shared.length) addCGCreative(gid, true);
-      shared.forEach(c => { addCGCreative(gid, true); fillCreativeRow(cgCreativeId, c, 'cg'); });
-      // Per-audience creatives
+      // Shared creatives
+      if (!g.perAudMode && g.creatives) {
+        const tbody = document.getElementById(`cg-creatives-${gid}`);
+        if (tbody) tbody.innerHTML = '';
+        const realCreatives = g.creatives.filter(c => !(c.cta==='na'&&c.cd==='na'&&c.variant==='na'));
+        const toRestore = realCreatives.length ? realCreatives : [];
+        toRestore.forEach(c => {
+          addCGCreative(gid, true);
+          const cid = cgCreativeId;
+          const ctaSel = document.getElementById(`cgcta-${cid}`);
+          if (ctaSel) {
+            ctaSel.value = CTA_KNOWN.includes(c.cta) ? c.cta : 'custom';
+            if (!CTA_KNOWN.includes(c.cta)) {
+              const cc = document.getElementById(`cgcta-c-${cid}`);
+              if (cc) { cc.value = c.cta; cc.classList.remove('hidden'); }
+            }
+          }
+          const cdEl = document.getElementById(`cgcd-${cid}`);
+          if (cdEl) cdEl.value = c.cd === 'na' ? '' : (c.cd || '');
+          const varSel = document.getElementById(`cgvar-${cid}`);
+          if (varSel) {
+            varSel.value = VAR_KNOWN.includes(c.variant) ? c.variant : 'custom';
+            if (!VAR_KNOWN.includes(c.variant)) {
+              const vc = document.getElementById(`cgvar-c-${cid}`);
+              if (vc) { vc.value = c.variant; vc.classList.remove('hidden'); }
+            }
+          }
+        });
+      }
+      // Per-audience mode
       if (g.perAudMode) {
         const toggle = document.getElementById(`cg-peraud-toggle-${gid}`);
-        if (toggle) {
-          toggle.checked = true;
-          toggleCGPerAudCreatives(gid);
-          Object.entries(g.creativesPerAud || {}).forEach(([audSlug, list]) => {
-            const aud = interests.find(i => i.slug === audSlug);
-            addCGAudienceCreativeSection(gid, audSlug, aud ? aud.display : audSlug);
-            const pt = document.getElementById(`cg-peraud-creatives-${gid}-${audSlug}`);
-            if (!pt) return;
-            pt.innerHTML = '';
-            const real = (list || []).filter(c => c.content && !(c.cta==='na' && c.cd==='na' && c.variant==='na'));
-            if (!real.length) addCGPerAudCreative(gid, audSlug, true);
-            real.forEach(c => { addCGPerAudCreative(gid, audSlug, true); fillCreativeRow(cgCreativeId, c, 'cgpa'); });
-          });
-        }
+        if (toggle) { toggle.checked = true; toggleCGPerAudCreatives(gid); }
       }
     });
-  });
+  }
 
   // ── Paid partner groups ───────────────────────────────────────────
-  step('paid partner groups', () => {
+  if (s.paidPartnerGroups && s.paidPartnerGroups.length) {
     const PPG_MEDS = ['paid_social','paid_search','display','programmatic','ppc','email','website','copylink'];
-    document.getElementById('paidPgContainer').innerHTML = '';
-    (s.paidPartnerGroups || []).forEach(pg => {
+    s.paidPartnerGroups.forEach(pg => {
       addPaidPG(pg.name, true);
       const pgid = paidPgGroupId;
       const slugEl = document.getElementById(`ppg-slug-${pgid}`);
@@ -4576,25 +4349,13 @@ function applyFormState(s, label) {
         tbody.appendChild(tr);
       });
     });
-  });
+  }
 
-  // ── Organic: locales ──────────────────────────────────────────────
-  step('organic locales', () => {
-    const wantsOwnLocales = s.isOrganic && s.locales && s.locales.length && (!s.isPaid || s.organicUrlMode === 'separate');
-    if (wantsOwnLocales) {
-      locales = s.locales.map(l => ({ display: l.display, url: l.url || '', flag: l.flag || inferLocaleFlag(l.display) }));
-      renderLocales();
-      renderLocaleSyncUI();
-    }
-  });
-
-  // ── Organic: partner groups and sources ───────────────────────────
-  step('organic partner groups', () => {
+  // ── Organic partner groups ────────────────────────────────────────
+  if (s.organicPartnerGroups && s.organicPartnerGroups.length) {
     const PG_MEDS = ['organic_social','email','organic','website','app','copylink','qrcode'];
-    document.getElementById('pgContainer').innerHTML = ''; // drop auto-made groups, rebuild from the template
-    (s.organicPartnerGroups || []).forEach(pg => {
-      const linked = campaignPartners.find(p => p.slug === pg.slug || p.name === pg.name);
-      addPartnerGroup(pg.name, true, linked ? linked.slug : undefined);
+    s.organicPartnerGroups.forEach(pg => {
+      addPartnerGroup(pg.name, true, pg.slug);
       const pgid = pgGroupId;
       const slugEl = document.getElementById(`pg-slug-${pgid}`);
       if (slugEl && pg.slug) { slugEl.value = pg.slug; slugEl.dataset.edited = '1'; }
@@ -4605,32 +4366,22 @@ function applyFormState(s, label) {
         const tr = document.createElement('tr');
         tr.id = `pgr-${rid}`;
         const isCustom = !PG_MEDS.includes(src.medium);
-        tr.innerHTML = `<td><select id="pgr-med-${rid}" style="width:100%" onchange="togglePgrCustomMed(${rid});scheduleChecklistUpdate()">${PG_MEDS.map(m=>`<option value="${m}"${m===src.medium?' selected':''}>${m}</option>`).join('')}<option value="_custom"${isCustom?' selected':''}>Custom…</option></select><input type="text" id="pgr-cmed-${rid}" class="mono" placeholder="custom medium" style="width:100%;margin-top:3px;${isCustom?'':'display:none'}" value="${isCustom?src.medium:''}" oninput="scheduleChecklistUpdate()"></td><td><input type="text" id="pgr-src-${rid}" class="mono" style="width:100%" value="${src.source||''}" placeholder="e.g. lions_instagram_story" oninput="scheduleChecklistUpdate()"></td>${mktCellHtml(`pgr-${rid}`)}<td><button class="btn-rm" onclick="document.getElementById('pgr-${rid}').remove();scheduleChecklistUpdate()">×</button></td>`;
+        tr.innerHTML = `<td><select id="pgr-med-${rid}" style="width:100%" onchange="togglePgrCustomMed(${rid});scheduleChecklistUpdate()">${PG_MEDS.map(m=>`<option value="${m}"${m===src.medium?' selected':''}>${m}</option>`).join('')}<option value="_custom"${isCustom?' selected':''}>Custom…</option></select><input type="text" id="pgr-cmed-${rid}" class="mono" placeholder="custom medium" style="width:100%;margin-top:3px;${isCustom?'':'display:none'}" value="${isCustom?src.medium:''}" oninput="scheduleChecklistUpdate()"></td><td><input type="text" id="pgr-src-${rid}" class="mono" style="width:100%" value="${src.source||''}" placeholder="e.g. lions_instagram_story" oninput="scheduleChecklistUpdate()"></td><td><button class="btn-rm" onclick="document.getElementById('pgr-${rid}').remove();scheduleChecklistUpdate()">×</button></td>`;
         tbody.appendChild(tr);
-        if (src.markets && src.markets.length) setRowMkts(`pgr-${rid}`, src.markets);
       });
     });
     updateSimpleSourcesVisibility();
-  });
+  }
 
-  // ── Organic: simple sources (used when there are no partner groups) ──
-  step('organic simple sources', () => {
-    document.getElementById('simpleSourcesBody').innerHTML = '';
-    (s.simpleSources || []).forEach(src => {
-      addSimpleSource(src.medium, src.source);
-      if (src.markets && src.markets.length) setRowMkts(`ssr-${ssrId}`, src.markets);
-    });
-  });
+  // ── Organic locales (independent mode only) ───────────────────────
+  organicUrlMode = s.organicUrlMode || 'sync';
+  if (organicUrlMode === 'independent' && s.locales && s.locales.length) {
+    locales = [];
+    s.locales.forEach(l => addLocale(l.display, l.url, l.flag));
+  }
 
   scheduleChecklistUpdate();
   renderStepper();
-  if (s.isPaid) openSection('sec-paid'); else if (s.isOrganic) openSection('sec-organic');
-  if (!s.channelGroups && !s.organicPartnerGroups && !s.simpleSources) {
-    alert(`This ${label} was saved with an older version of the generator, so it may not include channels, platforms or organic sources. Fill those in and generate again to refresh it.`);
-  }
-  if (failed.length) {
-    alert(`The ${label} loaded, but these parts could not be restored: ` + failed.join(', ') + '. Please check them before generating.');
-  }
 }
 
 function deleteTemplate(idx) {
@@ -4730,14 +4481,6 @@ const HIST_KEY = 'utm_builder_history';
 function getHistory() {
   try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch(e) { return []; }
 }
-// Templates and recent campaigns live only in this browser (never in the file), so this resets it to blank
-function clearSavedData() {
-  if (!confirm('Clear all saved templates and recent campaigns on this device?\n\nThis only affects this browser and cannot be undone.')) return;
-  try { localStorage.removeItem(TPL_KEY); localStorage.removeItem(HIST_KEY); } catch (e) {}
-  renderHistorySection();
-  renderTemplateBar();
-  alert('Saved templates and recent campaigns have been cleared.');
-}
 function saveHistory(hist) { localStorage.setItem(HIST_KEY, JSON.stringify(hist)); }
 
 function recordCampaignHistory() {
@@ -4784,27 +4527,56 @@ function loadHistoryItem(idx, isDuplicate) {
   const hist = getHistory();
   const item = hist[idx];
   if (!item) return;
-  const msg = isDuplicate
-    ? `Duplicate "${item.name}"?\n\nThis loads the same setup (markets, audiences, channels and sources) as a NEW campaign. The campaign name and slug will be cleared so you can enter new ones.\n\nAnything currently in the form will be replaced.`
-    : `Edit "${item.name}"?\n\nThis loads its saved setup back into the form so you can change it and generate again. Anything currently in the form will be replaced.`;
-  if (!confirm(msg)) return;
   doStartOver();
-  setMode('create');
-  applyFormState(item.state || {}, 'campaign');
+  applyFormState(item.state);
   if (isDuplicate) {
-    // Keep everything (markets, channels, sources…) but start a fresh name and slug
-    const nameEl = document.getElementById('campaignName');
+    // Keep the client & settings but blank the campaign name/slug for a fresh copy
     const slugEl = document.getElementById('campaignSlug');
+    const nameEl = document.getElementById('campaignName');
+    if (slugEl) { slugEl.value = ''; slugLocked = false; }
     if (nameEl) nameEl.value = '';
-    if (slugEl) slugEl.value = '';
-    slugLocked = false;
-    scheduleChecklistUpdate();
-    openSection('sec-details');
-    nameEl?.focus();
-  } else {
-    openSection('sec-details');
   }
+  scheduleChecklistUpdate();
+  renderStepper();
+  setMode('create');
 }
 </script>
+</div><!-- /#appContent -->
+
+<script>
+(function() {
+  var VALID_USER = 'Performance';
+  var VALID_PASS = 'Admin@123';
+  var SESSION_KEY = 'ttUtmAuthed';
+
+  var overlay = document.getElementById('loginOverlay');
+  var appContent = document.getElementById('appContent');
+  var form = document.getElementById('loginForm');
+  var errorMsg = document.getElementById('loginError');
+
+  function showApp() {
+    overlay.style.display = 'none';
+    appContent.style.display = 'block';
+  }
+
+  if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+    showApp();
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var user = document.getElementById('loginUser').value.trim();
+    var pass = document.getElementById('loginPass').value;
+    if (user === VALID_USER && pass === VALID_PASS) {
+      sessionStorage.setItem(SESSION_KEY, 'true');
+      errorMsg.style.display = 'none';
+      showApp();
+    } else {
+      errorMsg.style.display = 'block';
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
